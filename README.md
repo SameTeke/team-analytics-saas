@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Team Analytics SaaS (Portfolio Demo)
 
-## Getting Started
+A fictional B2B SaaS application that helps teams track productivity and activity metrics.
+This project is built as a **portfolio demo**, focusing on realistic user flows, dashboards,
+and scalable frontend architecture rather than backend persistence.
 
-First, run the development server:
+---
+
+## 🎯 Project Purpose
+
+The goal of this project is to demonstrate:
+- Product-oriented frontend thinking
+- Realistic SaaS user flows (auth, onboarding, dashboard, settings)
+- Clean and scalable frontend architecture
+- Consistent data handling without a real backend
+
+This project intentionally uses **mock data** to keep the focus on frontend architecture and UX.
+
+---
+
+## 🚀 Features
+
+- Mock authentication (login / signup)
+- Multi-step onboarding flow (workspace creation & team invites)
+- Team analytics dashboard with KPI cards and charts
+- Team management with role handling (mock)
+- Plan-based feature access (Free / Pro)
+- Settings pages (profile, workspace, billing - UI only)
+- Responsive dashboard layout
+- Loading, empty and error states
+
+---
+
+## 🧠 Architecture Highlights
+
+- **Centralized API types**  
+  Shared API contracts are defined in `src/types/api.ts` to avoid duplication.
+
+- **Single source of mock data**  
+  All mock payloads live in `src/lib/api/mockData.ts` and are reused by API routes.
+
+- **Consistent fetch layer**  
+  `src/lib/api/fetchJson.ts` provides unified response and error handling across the app.
+
+- **Thin API routes**  
+  API routes such as:
+  - `src/app/api/overview/route.ts`
+  - `src/app/api/team/route.ts`  
+  simply return mock payloads and contain no business logic.
+
+- **Shared contracts across pages**  
+  Dashboard and team pages consume the same API contracts and fetch utilities for consistency.
+
+> Note: Since this is a portfolio demo, backend persistence is intentionally omitted.
+The mock API layer is structured like a real backend to keep the frontend architecture realistic.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Next.js (App Router)**
+- **TypeScript**
+- **React Query**
+- **Tailwind CSS**
+- **React Hook Form + Zod**
+- **Recharts**
+- **Mock API (Next.js API routes)**
+
+---
+
+## 🧪 Demo Mode
+
+- This application runs entirely in **demo mode**
+- All data is mocked and resets on refresh or redeploy
+- No real authentication or database is used
+
+---
+
+## 🏗️ Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
