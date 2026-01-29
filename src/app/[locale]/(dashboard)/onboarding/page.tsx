@@ -2,21 +2,23 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-
-const steps = [
-  { id: "workspace", title: "Create workspace" },
-  { id: "invite", title: "Invite team" },
-  { id: "finish", title: "Finish onboarding" },
-];
+import { useLocale, useTranslations } from "next-intl";
 
 export default function OnboardingPage() {
   const router = useRouter();
+  const locale = useLocale();
+  const t = useTranslations("onboarding");
   const [currentStep, setCurrentStep] = useState(0);
   const [workspaceName, setWorkspaceName] = useState("");
   const [workspaceSize, setWorkspaceSize] = useState("");
   const [inviteEmail, setInviteEmail] = useState("");
   const [invites, setInvites] = useState<string[]>([]);
 
+  const steps = [
+    { id: "workspace", title: t("steps.workspace") },
+    { id: "invite", title: t("steps.invite") },
+    { id: "finish", title: t("steps.finish") },
+  ];
   const step = steps[currentStep];
   const progress = useMemo(
     () => ((currentStep + 1) / steps.length) * 100,
@@ -47,19 +49,17 @@ export default function OnboardingPage() {
     <div className="space-y-8">
       <header className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
         <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-          Onboarding
+          {t("eyebrow")}
         </p>
         <h1 className="mt-2 text-2xl font-semibold text-white">
-          Let’s set up your workspace
+          {t("title")}
         </h1>
         <p className="mt-2 text-sm text-slate-400">
-          A short setup flow to personalize your dashboard and invite your team.
+          {t("subtitle")}
         </p>
         <div className="mt-6 space-y-2">
           <div className="flex items-center justify-between text-xs text-slate-400">
-            <span>
-              Step {currentStep + 1} of {steps.length}
-            </span>
+            <span>{t("stepProgress", { current: currentStep + 1, total: steps.length })}</span>
             <span>{step.title}</span>
           </div>
           <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
@@ -90,11 +90,10 @@ export default function OnboardingPage() {
           <div className="space-y-6">
             <div>
               <h2 className="text-lg font-semibold text-white">
-                Create workspace
+                {t("workspace.title")}
               </h2>
               <p className="mt-1 text-sm text-slate-400">
-                Give your workspace a clear, internal name. You can update this
-                later.
+                {t("workspace.subtitle")}
               </p>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
@@ -103,7 +102,7 @@ export default function OnboardingPage() {
                   htmlFor="workspaceName"
                   className="text-xs font-medium text-slate-300"
                 >
-                  Workspace name
+                  {t("workspace.nameLabel")}
                 </label>
                 <input
                   id="workspaceName"
@@ -118,7 +117,7 @@ export default function OnboardingPage() {
                   htmlFor="workspaceSize"
                   className="text-xs font-medium text-slate-300"
                 >
-                  Team size
+                  {t("workspace.teamSizeLabel")}
                 </label>
                 <select
                   id="workspaceSize"
@@ -127,18 +126,18 @@ export default function OnboardingPage() {
                   className="w-full rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
                 >
                   <option value="" disabled>
-                    Select size
+                    {t("workspace.teamSizePlaceholder")}
                   </option>
-                  <option value="1-10">1-10</option>
-                  <option value="11-50">11-50</option>
-                  <option value="51-200">51-200</option>
-                  <option value="200+">200+</option>
+                  <option value="1-10">{t("workspace.teamSizes.1-10")}</option>
+                  <option value="11-50">{t("workspace.teamSizes.11-50")}</option>
+                  <option value="51-200">{t("workspace.teamSizes.51-200")}</option>
+                  <option value="200+">{t("workspace.teamSizes.200+")}</option>
                 </select>
               </div>
             </div>
             {!canContinueWorkspace ? (
               <div className="rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 text-xs text-slate-400">
-                Enter a workspace name to continue.
+                {t("workspace.validation")}
               </div>
             ) : null}
           </div>
@@ -148,11 +147,10 @@ export default function OnboardingPage() {
           <div className="space-y-6">
             <div>
               <h2 className="text-lg font-semibold text-white">
-                Invite team members
+                {t("invite.title")}
               </h2>
               <p className="mt-1 text-sm text-slate-400">
-                Add colleagues now or skip and invite later. Emails are stored
-                locally in this mock flow.
+                {t("invite.subtitle")}
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -167,14 +165,13 @@ export default function OnboardingPage() {
                 onClick={addInvite}
                 className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-400"
               >
-                Add invite
+                {t("invite.addButton")}
               </button>
             </div>
 
             {invites.length === 0 ? (
               <div className="rounded-xl border border-dashed border-slate-700 bg-slate-950/50 p-6 text-sm text-slate-400">
-                No invites yet. Add team members to pre-fill your workspace or
-                skip for now.
+                {t("invite.empty")}
               </div>
             ) : (
               <div className="space-y-3">
@@ -189,7 +186,7 @@ export default function OnboardingPage() {
                       onClick={() => removeInvite(email)}
                       className="text-xs text-slate-400 transition hover:text-slate-200"
                     >
-                      Remove
+                      {t("invite.remove")}
                     </button>
                   </div>
                 ))}
@@ -202,42 +199,42 @@ export default function OnboardingPage() {
           <div className="space-y-6">
             <div>
               <h2 className="text-lg font-semibold text-white">
-                Finish onboarding
+                {t("finish.title")}
               </h2>
               <p className="mt-1 text-sm text-slate-400">
-                Review your setup details. You can edit everything later in
-                workspace settings.
+                {t("finish.subtitle")}
               </p>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-4">
                 <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-                  Workspace
+                  {t("finish.workspaceLabel")}
                 </p>
                 <p className="mt-2 text-sm font-semibold text-white">
                   {workspaceName || "Acme Enterprise"}
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
-                  Team size: {workspaceSize || "Not specified"}
+                  {t("finish.teamSize", {
+                    teamSize: workspaceSize || t("finish.teamSizeNotSpecified"),
+                  })}
                 </p>
               </div>
               <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-4">
                 <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-                  Invites
+                  {t("finish.invitesLabel")}
                 </p>
                 <p className="mt-2 text-sm font-semibold text-white">
                   {invites.length === 0
-                    ? "No invites yet"
-                    : `${invites.length} pending`}
+                    ? t("finish.noInvites")
+                    : t("finish.pendingInvites", { count: invites.length })}
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
-                  You can add or remove invites anytime.
+                  {t("finish.invitesHint")}
                 </p>
               </div>
             </div>
             <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-4 text-sm text-slate-400">
-              Everything is ready. Head to the dashboard to start exploring your
-              reports and team workspace.
+              {t("finish.footer")}
             </div>
           </div>
         ) : null}
@@ -250,7 +247,7 @@ export default function OnboardingPage() {
           disabled={currentStep === 0}
           className="rounded-lg border border-slate-800 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          Back
+          {t("actions.back")}
         </button>
         <div className="flex flex-wrap gap-3">
           {currentStep === 1 ? (
@@ -259,7 +256,7 @@ export default function OnboardingPage() {
               onClick={goNext}
               className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:bg-slate-900"
             >
-              Skip for now
+              {t("actions.skip")}
             </button>
           ) : null}
           {currentStep < steps.length - 1 ? (
@@ -269,15 +266,15 @@ export default function OnboardingPage() {
               disabled={currentStep === 0 && !canContinueWorkspace}
               className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Continue
+              {t("actions.continue")}
             </button>
           ) : (
             <button
               type="button"
-              onClick={() => router.replace("/")}
+              onClick={() => router.replace(`/${locale}/overview`)}
               className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-400"
             >
-              Go to dashboard
+              {t("actions.goToDashboard")}
             </button>
           )}
         </div>

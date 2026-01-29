@@ -1,32 +1,45 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
 import { useAuth } from "@/contexts/AuthContext";
 
-const signupSchema = z
-  .object({
-    name: z.string().min(2, "Enter your full name."),
-    email: z.string().email("Enter a valid email."),
-    password: z.string().min(8, "Use at least 8 characters."),
-    confirmPassword: z.string().min(8, "Confirm your password."),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords do not match.",
-    path: ["confirmPassword"],
-  });
-
-type SignupFormValues = z.infer<typeof signupSchema>;
+type SignupFormValues = {
+  name: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+};
 
 export default function SignupPage() {
   const router = useRouter();
+  const locale = useLocale();
+  const t = useTranslations("Signup");
   const { isAuthenticated, isInitializing, signupWithEmail } = useAuth();
   const [submitError, setSubmitError] = useState<string | null>(null);
+
+  const loginHref = useMemo(() => `/${locale}/login`, [locale]);
+  const signupSchema = useMemo(
+    () =>
+      z
+        .object({
+          name: z.string().min(2, t("validation.name")),
+          email: z.string().email(t("validation.email")),
+          password: z.string().min(8, t("validation.password")),
+          confirmPassword: z.string().min(8, t("validation.confirmPassword")),
+        })
+        .refine((data) => data.password === data.confirmPassword, {
+          message: t("validation.passwordMatch"),
+          path: ["confirmPassword"],
+        }),
+    [t]
+  );
 
   const {
     register,
@@ -44,18 +57,18 @@ export default function SignupPage() {
 
   useEffect(() => {
     if (!isInitializing && isAuthenticated) {
-      router.replace("/");
+      router.replace(`/${locale}/overview`);
     }
-  }, [isAuthenticated, isInitializing, router]);
+  }, [isAuthenticated, isInitializing, locale, router]);
 
   const onSubmit = async (values: SignupFormValues) => {
     setSubmitError(null);
     try {
       await signupWithEmail(values.name, values.email, values.password);
-      router.replace("/onboarding");
+      router.replace(`/${locale}/onboarding`);
     } catch (error) {
       setSubmitError(
-        error instanceof Error ? error.message : "Something went wrong."
+        error instanceof Error ? error.message : t("genericError")
       );
     }
   };
@@ -64,14 +77,13 @@ export default function SignupPage() {
     <div className="space-y-6">
       <div>
         <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-          Get started
+          {t("eyebrow")}
         </p>
         <h1 className="mt-2 text-2xl font-semibold text-white">
-          Create your workspace
+          {t("title")}
         </h1>
         <p className="mt-2 text-sm text-slate-400">
-          This is a mock sign-up flow. We simulate loading and validation
-          messages without a real backend.
+          {t("subtitle")}
         </p>
       </div>
 
@@ -82,7 +94,7 @@ export default function SignupPage() {
       >
         <div className="space-y-1">
           <label className="text-xs font-medium text-slate-300" htmlFor="name">
-            Full name
+            {t("fullName")}
           </label>
           <input
             id="name"
@@ -99,7 +111,7 @@ export default function SignupPage() {
 
         <div className="space-y-1">
           <label className="text-xs font-medium text-slate-300" htmlFor="email">
-            Work email
+            {t("workEmail")}
           </label>
           <input
             id="email"
@@ -119,7 +131,7 @@ export default function SignupPage() {
             className="text-xs font-medium text-slate-300"
             htmlFor="password"
           >
-            Password
+            {t("password")}
           </label>
           <input
             id="password"
@@ -139,7 +151,7 @@ export default function SignupPage() {
             className="text-xs font-medium text-slate-300"
             htmlFor="confirmPassword"
           >
-            Confirm password
+            {t("confirmPassword")}
           </label>
           <input
             id="confirmPassword"
@@ -167,17 +179,17 @@ export default function SignupPage() {
           disabled={isSubmitting}
           className="w-full rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isSubmitting ? "Creating account..." : "Create account"}
+          {isSubmitting ? t("submitting") : t("submit")}
         </button>
       </form>
 
       <div className="flex items-center justify-between text-xs text-slate-500">
-        <span>Already have an account?</span>
+        <span>{t("hasAccount")}</span>
         <Link
-          href="/login"
+          href={loginHref}
           className="font-medium text-indigo-300 hover:text-indigo-200"
         >
-          Sign in
+          {t("signIn")}
         </Link>
       </div>
     </div>

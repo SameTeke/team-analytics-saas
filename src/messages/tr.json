@@ -1,0 +1,325 @@
+{
+  "nav": {
+    "home": "Ana sayfa",
+    "overview": "Genel bakış",
+    "team": "Takım",
+    "accounts": "Hesaplar",
+    "billing": "Faturalandırma",
+    "reports": "Raporlar",
+    "settings": "Ayarlar"
+  },
+  "common": {
+    "language": "Dil",
+    "tr": "Türkçe",
+    "en": "İngilizce"
+  },
+  "home": {
+    "title": "Acme Cloud Console'a hoş geldin",
+    "subtitle": "Bir çalışma alanı görünümü seç veya kontrol paneline devam et."
+  },
+  "LanguageSwitcher": {
+    "label": "Dil",
+    "tr": "Türkçe",
+    "en": "İngilizce"
+  },
+  "Topbar": {
+    "dashboard": "Gösterge Paneli",
+    "overview": "Portföy Özeti",
+    "menu": "Menü",
+    "newReport": "Yeni rapor",
+    "signOut": "Çıkış yap",
+    "plan": "{plan} plan"
+  },
+  "Login": {
+    "welcomeBack": "Tekrar hoş geldin",
+    "title": "Çalışma alanına giriş yap",
+    "subtitle": "Kontrol paneline erişmek için e-posta ve şifreni kullan. Bu akış, simüle edilmiş yükleme ve hatalar içerir.",
+    "workEmail": "İş e-postası",
+    "password": "Şifre",
+    "submit": "Giriş yap",
+    "submitting": "Giriş yapılıyor...",
+    "needAccount": "Hesabın yok mu?",
+    "createOne": "Hesap oluştur",
+    "validation": {
+      "email": "Geçerli bir e-posta gir.",
+      "password": "Şifre en az 5 karakter olmalı."
+    },
+    "genericError": "Bir şeyler ters gitti."
+  },
+  "Signup": {
+    "eyebrow": "Başlayalım",
+    "title": "Çalışma alanını oluştur",
+    "subtitle": "Bu bir deneme kayıt akışıdır. Gerçek bir backend olmadan yükleme ve doğrulama mesajları simüle edilir.",
+    "fullName": "Ad soyad",
+    "workEmail": "İş e-postası",
+    "password": "Şifre",
+    "confirmPassword": "Şifreyi doğrula",
+    "submit": "Hesap oluştur",
+    "submitting": "Hesap oluşturuluyor...",
+    "hasAccount": "Zaten hesabın var mı?",
+    "signIn": "Giriş yap",
+    "validation": {
+      "name": "Lütfen ad ve soyadını gir.",
+      "email": "Geçerli bir e-posta gir.",
+      "password": "En az 8 karakter kullan.",
+      "confirmPassword": "Şifreni doğrula.",
+      "passwordMatch": "Şifreler eşleşmiyor."
+    },
+    "genericError": "Bir şeyler ters gitti."
+  },
+  "auth": {
+    "checkingSession": "Oturum kontrol ediliyor..."
+  },
+  "sidebar": {
+    "navigationLabel": "Gezinme",
+    "close": "Kapat",
+    "workspaceLabel": "Çalışma alanı",
+    "planLabel": "Plan: {plan}",
+    "planEnterprise": "Kurumsal",
+    "seatsRemaining": "{count} koltuk kaldı · Yenileme Ağu 2026"
+  },
+  "featureGate": {
+    "badge": "Pro özellik",
+    "cta": "Pro'ya yükselt"
+  },
+  "overview": {
+    "welcomeBack": "Tekrar hoş geldin",
+    "title": "Gösterge paneli özeti",
+    "subtitle": "KPI performansı, operasyonel aktivite ve verimlilik sinyalleri tek bir yerde. Aşağıdaki veriler gerçek API yanıtlarını taklit eder.",
+    "dateRange": "Tarih aralığı",
+    "ranges": {
+      "last-7-days": "Son 7 gün",
+      "last-30-days": "Son 30 gün",
+      "last-6-weeks": "Son 6 hafta",
+      "quarter-to-date": "Çeyrek başından bugüne"
+    },
+    "weeks": {
+      "Jan 1": "1 Oca",
+      "Jan 8": "8 Oca",
+      "Jan 15": "15 Oca",
+      "Jan 22": "22 Oca",
+      "Jan 29": "29 Oca",
+      "Feb 5": "5 Şub"
+    },
+    "kpis": {
+      "active-users": "Aktif kullanıcılar",
+      "tasks-completed": "Tamamlanan görevler",
+      "productivity-score": "Verimlilik skoru"
+    },
+    "uiOnly": "Sadece arayüz · örnek filtreler",
+    "featureGates": {
+      "analytics": {
+        "title": "Analitik grafikler",
+        "description": "Performans trendleri ve haftalık aktivite içgörüleri için Pro'ya yükselt."
+      },
+      "productivity": {
+        "title": "Verimlilik analitiği",
+        "description": "Haftalık görev trendlerini açarak ekiplerini takipte tut."
+      }
+    },
+    "weeklyActiveUsers": "Haftalık aktif kullanıcılar",
+    "tasksCompleted": "Tamamlanan görevler",
+    "recentActivity": "Son aktiviteler",
+    "emptyActivity": "Henüz aktivite yok. Yeni etkinlikler burada görünecek.",
+    "activity": {
+      "activity-1": "Haftalık performans özeti oluşturuldu",
+      "activity-2": "Ekip operasyonları incelemesi tamamlandı",
+      "activity-3": "Yeni çalışma alanı politikaları uygulandı",
+      "activity-4": "Çeyreklik KPI'lar yenilendi"
+    },
+    "activityTimestamps": {
+      "activity-1": "Az önce",
+      "activity-2": "45 dk önce",
+      "activity-3": "2 saat önce",
+      "activity-4": "Bugün, 09:14"
+    }
+  },
+  "onboarding": {
+    "eyebrow": "Onboarding",
+    "title": "Çalışma alanını kuralım",
+    "subtitle": "Kontrol panelini kişiselleştirmek ve ekibini davet etmek için kısa bir kurulum akışı.",
+    "steps": {
+      "workspace": "Çalışma alanı oluştur",
+      "invite": "Takım davet et",
+      "finish": "Kurulumu bitir"
+    },
+    "stepProgress": "{current} / {total}. adım",
+    "workspace": {
+      "title": "Çalışma alanı oluştur",
+      "subtitle": "Çalışma alanına net bir dahili isim ver. Daha sonra güncelleyebilirsin.",
+      "nameLabel": "Çalışma alanı adı",
+      "teamSizeLabel": "Ekip büyüklüğü",
+      "teamSizePlaceholder": "Boyut seç",
+      "teamSizes": {
+        "1-10": "1-10",
+        "11-50": "11-50",
+        "51-200": "51-200",
+        "200+": "200+"
+      },
+      "validation": "Devam etmek için çalışma alanı adı gir."
+    },
+    "invite": {
+      "title": "Takım üyelerini davet et",
+      "subtitle": "Şimdi ekip arkadaşlarını ekle veya daha sonra davet et. E-postalar bu örnek akışta yerelde saklanır.",
+      "addButton": "Davet ekle",
+      "empty": "Henüz davet yok. Çalışma alanını önceden doldurmak için ekip üyeleri ekle veya şimdilik geç.",
+      "remove": "Kaldır"
+    },
+    "finish": {
+      "title": "Kurulumu bitir",
+      "subtitle": "Kurulum detaylarını gözden geçir. Daha sonra çalışma alanı ayarlarında düzenleyebilirsin.",
+      "workspaceLabel": "Çalışma alanı",
+      "teamSize": "Ekip büyüklüğü: {teamSize}",
+      "teamSizeNotSpecified": "Belirtilmedi",
+      "invitesLabel": "Davetler",
+      "noInvites": "Henüz davet yok",
+      "pendingInvites": "{count} bekliyor",
+      "invitesHint": "Davetleri istediğin zaman ekleyip kaldırabilirsin.",
+      "footer": "Her şey hazır. Raporlarını ve ekip çalışma alanını keşfetmek için kontrol paneline geç."
+    },
+    "actions": {
+      "back": "Geri",
+      "skip": "Şimdilik geç",
+      "continue": "Devam et",
+      "goToDashboard": "Gösterge paneline git"
+    }
+  },
+  "settings": {
+    "eyebrow": "Ayarlar",
+    "title": "Hesabını yönet",
+    "subtitle": "Profil detaylarını güncelle, çalışma alanı varsayılanlarını yapılandır ve faturalandırmayı gözden geçir.",
+    "nav": {
+      "profile": "Profil",
+      "workspace": "Çalışma alanı",
+      "billing": "Faturalandırma"
+    }
+  },
+  "settingsProfile": {
+    "title": "Profil",
+    "subtitle": "Kişisel detaylarını ve bildirim tercihlerini yönet.",
+    "photoLabel": "Profil fotoğrafı",
+    "photoHint": "Kare PNG veya JPG yükle.",
+    "photoAction": "Fotoğrafı değiştir",
+    "fullNameLabel": "Ad soyad",
+    "titleLabel": "Ünvan",
+    "emailLabel": "E-posta",
+    "timezoneLabel": "Saat dilimi",
+    "save": "Değişiklikleri kaydet",
+    "reset": "Sıfırla",
+    "notificationsTitle": "Bildirimler",
+    "notificationsSubtitle": "Nasıl bildirim almak istediğini seç. Bu ayarlar sadece arayüz içindir.",
+    "notifications": {
+      "weekly": "Haftalık performans özetleri",
+      "critical": "Kritik iş akışı uyarıları",
+      "invites": "Yeni ekip üyesi davetleri"
+    }
+  },
+  "settingsWorkspace": {
+    "title": "Çalışma alanı ayarları",
+    "subtitle": "Çalışma alanındaki herkes için geçerli varsayılanları yapılandır.",
+    "nameLabel": "Çalışma alanı adı",
+    "slugLabel": "Çalışma alanı kısa adı",
+    "defaultRoleLabel": "Yeni üyeler için varsayılan rol",
+    "regionLabel": "Veri bölgesi",
+    "regions": {
+      "usWest": "ABD Batı",
+      "usEast": "ABD Doğu",
+      "euCentral": "AB Orta",
+      "apSoutheast": "AP Güneydoğu"
+    },
+    "roles": {
+      "admin": "Yönetici",
+      "member": "Üye",
+      "viewer": "Görüntüleyici"
+    },
+    "ssoTitle": "SSO zorunlu",
+    "ssoSubtitle": "Bu çalışma alanındaki tüm üyeler için SSO zorunlu kıl.",
+    "save": "Çalışma alanını kaydet",
+    "reset": "Sıfırla",
+    "deleteTitle": "Çalışma alanını sil",
+    "deleteSubtitle": "Çalışma alanını ve tüm ilişkili verileri kalıcı olarak sil. Bu işlem örnektir ve geri alınamaz.",
+    "deleteAction": "Çalışma alanını sil"
+  },
+  "billing": {
+    "title": "Faturalandırma",
+    "subtitle": "Planını, ödeme yöntemini ve fatura geçmişini gözden geçir. Sadece arayüz.",
+    "proHint": "En üst paketi kullanmak için <email>admin@gmail.com</email> / <password>admin</password> ile giriş yapabilirsiniz.",
+    "plans": {
+      "free": {
+        "name": "Ücretsiz",
+        "description": "Küçük ekipler için temel panolar."
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "Gelişmiş analitikler ve ekip kontrolleri."
+      },
+      "enterprise": {
+        "name": "Kurumsal",
+        "price": "Özel",
+        "description": "Güvenlik, SSO ve özel destek."
+      },
+      "seatSuffix": "/koltuk",
+      "current": "Mevcut plan",
+      "select": "Plan seç"
+    },
+    "payment": {
+      "title": "Ödeme yöntemi",
+      "subtitle": "Fatura iletişimini ve ödeme detaylarını güncelle.",
+      "card": "Visa 4242 ile biten",
+      "details": "08/2027 sona eriyor · billing@acme.io",
+      "update": "Kartı güncelle"
+    },
+    "invoices": {
+      "title": "Faturalar",
+      "subtitle": "Henüz fatura yok. Gelecek faturalar burada görünecek.",
+      "empty": "İlk fatura döngüsünden sonra faturalar burada görünecek."
+    }
+  },
+  "team": {
+    "eyebrow": "Takım yönetimi",
+    "title": "Ekibini yönet",
+    "subtitle": "Takım rollerini gözden geçir, izinleri ayarla ve gerektiğinde erişimi kaldır. Bu, simüle edilmiş güncellemeler içeren bir örnek akıştır.",
+    "memberCount": "{count} üye",
+    "memberFallback": "Üye",
+    "workspaceLabel": "Çalışma alanı: {workspace}",
+    "membersTitle": "Üyeler",
+    "upgradeForInvites": "Davet için yükselt",
+    "inviteMembers": "Üye davet et",
+    "empty": "Henüz takım üyesi yok. İş birliği için ekip arkadaşlarını davet et ve rollerini ata.",
+    "featureGate": {
+      "title": "Rol yönetimi",
+      "description": "Rolleri düzenlemek ve erişimi kaldırmak için Pro'ya yükselt."
+    },
+    "statusLabel": "Durum: {status}",
+    "status": {
+      "active": "Aktif",
+      "invited": "Davet edildi"
+    },
+    "updating": "Güncelleniyor...",
+    "roleLabel": "Rol",
+    "remove": "Kaldır",
+    "modal": {
+      "title": "Takım üyesini kaldır",
+      "description": "{memberName} bu çalışma alanından kaldırılsın mı? Erişimi hemen kaldırılacak.",
+      "cancel": "Vazgeç",
+      "removing": "Kaldırılıyor...",
+      "confirm": "Kaldırmayı onayla"
+    },
+    "toasts": {
+      "roleUpdated": {
+        "title": "Rol güncellendi",
+        "description": "{memberName} artık {role}."
+      },
+      "memberRemoved": {
+        "title": "Üye kaldırıldı",
+        "description": "{memberName} artık erişime sahip değil."
+      }
+    }
+  },
+  "roles": {
+    "owner": "Sahip",
+    "admin": "Yönetici",
+    "member": "Üye",
+    "viewer": "Görüntüleyici"
+  }
+}

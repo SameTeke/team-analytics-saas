@@ -12,6 +12,7 @@ import {
   YAxis,
 } from "recharts";
 import { useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 
 import FeatureGate from "@/components/ui/FeatureGate";
 import Skeleton from "@/components/ui/Skeleton";
@@ -20,6 +21,7 @@ import { fetchJson } from "@/lib/api/fetchJson";
 import type { OverviewResponse } from "@/types/api";
 
 export default function DashboardPage() {
+  const t = useTranslations("overview");
   const { isPro } = useAuth();
   const [data, setData] = useState<OverviewResponse | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -48,38 +50,63 @@ export default function DashboardPage() {
     return () => controller.abort();
   }, []);
 
-  const activitySeries = useMemo(
-    () => data?.data.weeklyActivity ?? [],
-    [data]
-  );
+  const activitySeries = useMemo(() => {
+    if (!data?.data.weeklyActivity) {
+      return [];
+    }
+    return data.data.weeklyActivity.map((item) => ({
+      ...item,
+      week: t(`weeks.${item.week}`),
+    }));
+  }, [data, t]);
+
+  const kpis = useMemo(() => {
+    if (!data?.data.kpis) {
+      return [];
+    }
+    return data.data.kpis.map((item) => ({
+      ...item,
+      label: t(`kpis.${item.id}`),
+    }));
+  }, [data, t]);
+
+  const activityItems = useMemo(() => {
+    if (!data?.data.activity) {
+      return [];
+    }
+    return data.data.activity.map((item) => ({
+      ...item,
+      title: t(`activity.${item.id}`),
+      timestamp: t(`activityTimestamps.${item.id}`),
+    }));
+  }, [data, t]);
 
   return (
     <section className="space-y-8">
       <div className="rounded-2xl border border-slate-800 bg-gradient-to-r from-slate-900/70 via-slate-900/40 to-slate-900/20 p-8">
-        <p className="text-sm text-slate-400">Welcome back</p>
+        <p className="text-sm text-slate-400">{t("welcomeBack")}</p>
         <h2 className="mt-2 text-2xl font-semibold text-white">
-          Dashboard overview
+          {t("title")}
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-slate-400">
-          KPI performance, operational activity, and productivity signals in one
-          place. Data below is mocked to mirror real API responses.
+          {t("subtitle")}
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <label className="text-xs uppercase tracking-[0.2em] text-slate-500">
-            Date range
+            {t("dateRange")}
           </label>
           <select
             value={dateRange}
             onChange={(event) => setDateRange(event.target.value)}
             className="rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-200 focus:border-indigo-500 focus:outline-none"
           >
-            <option value="last-7-days">Last 7 days</option>
-            <option value="last-30-days">Last 30 days</option>
-            <option value="last-6-weeks">Last 6 weeks</option>
-            <option value="quarter-to-date">Quarter to date</option>
+            <option value="last-7-days">{t("ranges.last7Days")}</option>
+            <option value="last-30-days">{t("ranges.last30Days")}</option>
+            <option value="last-6-weeks">{t("ranges.last6Weeks")}</option>
+            <option value="quarter-to-date">{t("ranges.quarterToDate")}</option>
           </select>
           <span className="text-xs text-slate-500">
-            UI only · mock filters
+            {t("uiOnly")}
           </span>
         </div>
       </div>
@@ -96,7 +123,7 @@ export default function DashboardPage() {
                 <Skeleton className="mt-3 h-4 w-16" />
               </div>
             ))
-          : data?.data.kpis.map((item) => (
+          : kpis.map((item) => (
               <div
                 key={item.id}
                 className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6"
@@ -126,16 +153,16 @@ export default function DashboardPage() {
         <div className="space-y-6">
           <FeatureGate
             isLocked={!isPro}
-            title="Analytics charts"
-            description="Upgrade to Pro to unlock performance trends and weekly activity insights."
+            title={t("featureGates.analytics.title")}
+            description={t("featureGates.analytics.description")}
           >
             <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-semibold text-white">
-                  Weekly active users
+                  {t("weeklyActiveUsers")}
                 </h3>
                 <span className="text-xs text-slate-500">
-                  {dateRange.replace("-", " ")}
+                  {t(`ranges.${dateRange}`)}
                 </span>
               </div>
               <div className="mt-6 h-64">
@@ -170,16 +197,16 @@ export default function DashboardPage() {
 
           <FeatureGate
             isLocked={!isPro}
-            title="Productivity analytics"
-            description="Unlock weekly task trends to keep your teams on track."
+            title={t("featureGates.productivity.title")}
+            description={t("featureGates.productivity.description")}
           >
             <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-semibold text-white">
-                  Tasks completed
+                  {t("tasksCompleted")}
                 </h3>
                 <span className="text-xs text-slate-500">
-                  {dateRange.replace("-", " ")}
+                  {t(`ranges.${dateRange}`)}
                 </span>
               </div>
               <div className="mt-6 h-64">
@@ -208,7 +235,9 @@ export default function DashboardPage() {
         </div>
 
         <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
-          <h3 className="text-lg font-semibold text-white">Recent activity</h3>
+          <h3 className="text-lg font-semibold text-white">
+            {t("recentActivity")}
+          </h3>
           {isLoading ? (
             <div className="mt-4 space-y-3">
               {Array.from({ length: 4 }).map((_, index) => (
@@ -223,9 +252,9 @@ export default function DashboardPage() {
             </div>
           ) : (
             <>
-              {data?.data.activity.length ? (
+              {activityItems.length ? (
                 <ul className="mt-4 space-y-3 text-sm text-slate-300">
-                  {data.data.activity.map((item) => (
+                  {activityItems.map((item) => (
                     <li
                       key={item.id}
                       className="rounded-lg border border-slate-800 bg-slate-950/40 px-4 py-3"
@@ -239,7 +268,7 @@ export default function DashboardPage() {
                 </ul>
               ) : (
                 <div className="mt-4 rounded-xl border border-dashed border-slate-700 bg-slate-950/40 p-6 text-sm text-slate-400">
-                  No recent activity yet. New events will appear here.
+                  {t("emptyActivity")}
                 </div>
               )}
             </>

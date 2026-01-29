@@ -1,0 +1,325 @@
+{
+  "nav": {
+    "home": "Home",
+    "overview": "Overview",
+    "team": "Team",
+    "accounts": "Accounts",
+    "billing": "Billing",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "common": {
+    "language": "Language",
+    "tr": "Turkish",
+    "en": "English"
+  },
+  "home": {
+    "title": "Welcome to Acme Cloud Console",
+    "subtitle": "Choose a workspace view or continue to your dashboard."
+  },
+  "LanguageSwitcher": {
+    "label": "Language",
+    "tr": "Turkish",
+    "en": "English"
+  },
+  "Topbar": {
+    "dashboard": "Dashboard",
+    "overview": "Portfolio Overview",
+    "menu": "Menu",
+    "newReport": "New report",
+    "signOut": "Sign out",
+    "plan": "{plan} plan"
+  },
+  "Login": {
+    "welcomeBack": "Welcome back",
+    "title": "Sign in to your workspace",
+    "subtitle": "Use your email and password to access the dashboard. This is a mock flow with simulated loading and errors.",
+    "workEmail": "Work email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "needAccount": "Need an account?",
+    "createOne": "Create one",
+    "validation": {
+      "email": "Enter a valid email.",
+      "password": "Password must be at least 5 characters."
+    },
+    "genericError": "Something went wrong."
+  },
+  "Signup": {
+    "eyebrow": "Get started",
+    "title": "Create your workspace",
+    "subtitle": "This is a mock sign-up flow. We simulate loading and validation messages without a real backend.",
+    "fullName": "Full name",
+    "workEmail": "Work email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "submit": "Create account",
+    "submitting": "Creating account...",
+    "hasAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "validation": {
+      "name": "Enter your full name.",
+      "email": "Enter a valid email.",
+      "password": "Use at least 8 characters.",
+      "confirmPassword": "Confirm your password.",
+      "passwordMatch": "Passwords do not match."
+    },
+    "genericError": "Something went wrong."
+  },
+  "auth": {
+    "checkingSession": "Checking session..."
+  },
+  "sidebar": {
+    "navigationLabel": "Navigation",
+    "close": "Close",
+    "workspaceLabel": "Workspace",
+    "planLabel": "Plan: {plan}",
+    "planEnterprise": "Enterprise",
+    "seatsRemaining": "{count} seats remaining · Renews Aug 2026"
+  },
+  "featureGate": {
+    "badge": "Pro feature",
+    "cta": "Upgrade to Pro"
+  },
+  "overview": {
+    "welcomeBack": "Welcome back",
+    "title": "Dashboard overview",
+    "subtitle": "KPI performance, operational activity, and productivity signals in one place. Data below is mocked to mirror real API responses.",
+    "dateRange": "Date range",
+    "ranges": {
+      "last-7-days": "Last 7 days",
+      "last-30-days": "Last 30 days",
+      "last-6-weeks": "Last 6 weeks",
+      "quarter-to-date": "Quarter to date"
+    },
+    "weeks": {
+      "Jan 1": "Jan 1",
+      "Jan 8": "Jan 8",
+      "Jan 15": "Jan 15",
+      "Jan 22": "Jan 22",
+      "Jan 29": "Jan 29",
+      "Feb 5": "Feb 5"
+    },
+    "kpis": {
+      "active-users": "Active users",
+      "tasks-completed": "Tasks completed",
+      "productivity-score": "Productivity score"
+    },
+    "uiOnly": "UI only · mock filters",
+    "featureGates": {
+      "analytics": {
+        "title": "Analytics charts",
+        "description": "Upgrade to Pro to unlock performance trends and weekly activity insights."
+      },
+      "productivity": {
+        "title": "Productivity analytics",
+        "description": "Unlock weekly task trends to keep your teams on track."
+      }
+    },
+    "weeklyActiveUsers": "Weekly active users",
+    "tasksCompleted": "Tasks completed",
+    "recentActivity": "Recent activity",
+    "emptyActivity": "No recent activity yet. New events will appear here.",
+    "activity": {
+      "activity-1": "Weekly performance digest generated",
+      "activity-2": "Team ops review completed",
+      "activity-3": "New workspace policies applied",
+      "activity-4": "Quarterly KPIs refreshed"
+    },
+    "activityTimestamps": {
+      "activity-1": "Just now",
+      "activity-2": "45m ago",
+      "activity-3": "2h ago",
+      "activity-4": "Today, 9:14 AM"
+    }
+  },
+  "onboarding": {
+    "eyebrow": "Onboarding",
+    "title": "Let’s set up your workspace",
+    "subtitle": "A short setup flow to personalize your dashboard and invite your team.",
+    "steps": {
+      "workspace": "Create workspace",
+      "invite": "Invite team",
+      "finish": "Finish onboarding"
+    },
+    "stepProgress": "Step {current} of {total}",
+    "workspace": {
+      "title": "Create workspace",
+      "subtitle": "Give your workspace a clear, internal name. You can update this later.",
+      "nameLabel": "Workspace name",
+      "teamSizeLabel": "Team size",
+      "teamSizePlaceholder": "Select size",
+      "teamSizes": {
+        "1-10": "1-10",
+        "11-50": "11-50",
+        "51-200": "51-200",
+        "200+": "200+"
+      },
+      "validation": "Enter a workspace name to continue."
+    },
+    "invite": {
+      "title": "Invite team members",
+      "subtitle": "Add colleagues now or skip and invite later. Emails are stored locally in this mock flow.",
+      "addButton": "Add invite",
+      "empty": "No invites yet. Add team members to pre-fill your workspace or skip for now.",
+      "remove": "Remove"
+    },
+    "finish": {
+      "title": "Finish onboarding",
+      "subtitle": "Review your setup details. You can edit everything later in workspace settings.",
+      "workspaceLabel": "Workspace",
+      "teamSize": "Team size: {teamSize}",
+      "teamSizeNotSpecified": "Not specified",
+      "invitesLabel": "Invites",
+      "noInvites": "No invites yet",
+      "pendingInvites": "{count} pending",
+      "invitesHint": "You can add or remove invites anytime.",
+      "footer": "Everything is ready. Head to the dashboard to start exploring your reports and team workspace."
+    },
+    "actions": {
+      "back": "Back",
+      "skip": "Skip for now",
+      "continue": "Continue",
+      "goToDashboard": "Go to dashboard"
+    }
+  },
+  "settings": {
+    "eyebrow": "Settings",
+    "title": "Manage your account",
+    "subtitle": "Update profile details, configure workspace defaults, and review billing information.",
+    "nav": {
+      "profile": "Profile",
+      "workspace": "Workspace",
+      "billing": "Billing"
+    }
+  },
+  "settingsProfile": {
+    "title": "Profile",
+    "subtitle": "Manage your personal details and notification preferences.",
+    "photoLabel": "Profile photo",
+    "photoHint": "Upload a square PNG or JPG.",
+    "photoAction": "Change photo",
+    "fullNameLabel": "Full name",
+    "titleLabel": "Title",
+    "emailLabel": "Email",
+    "timezoneLabel": "Timezone",
+    "save": "Save changes",
+    "reset": "Reset",
+    "notificationsTitle": "Notifications",
+    "notificationsSubtitle": "Choose how you would like to be notified. These settings are UI-only.",
+    "notifications": {
+      "weekly": "Weekly performance summaries",
+      "critical": "Critical workflow alerts",
+      "invites": "New team member invites"
+    }
+  },
+  "settingsWorkspace": {
+    "title": "Workspace settings",
+    "subtitle": "Configure defaults that apply to everyone in your workspace.",
+    "nameLabel": "Workspace name",
+    "slugLabel": "Workspace slug",
+    "defaultRoleLabel": "Default role for new members",
+    "regionLabel": "Data region",
+    "regions": {
+      "usWest": "US West",
+      "usEast": "US East",
+      "euCentral": "EU Central",
+      "apSoutheast": "AP Southeast"
+    },
+    "roles": {
+      "admin": "Admin",
+      "member": "Member",
+      "viewer": "Viewer"
+    },
+    "ssoTitle": "Require SSO",
+    "ssoSubtitle": "Enforce SSO for all members in this workspace.",
+    "save": "Save workspace",
+    "reset": "Reset",
+    "deleteTitle": "Delete workspace",
+    "deleteSubtitle": "Permanently delete the workspace and all associated data. This is a mock action and cannot be undone.",
+    "deleteAction": "Delete workspace"
+  },
+  "billing": {
+    "title": "Billing",
+    "subtitle": "Review your plan, payment method, and invoice history. UI only.",
+    "proHint": "Use <email>admin@gmail.com</email> / <password>admin</password> to access the top plan.",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "description": "Core dashboards for small teams."
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "Advanced analytics and team controls."
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Custom",
+        "description": "Security, SSO, and dedicated support."
+      },
+      "seatSuffix": "/seat",
+      "current": "Current plan",
+      "select": "Select plan"
+    },
+    "payment": {
+      "title": "Payment method",
+      "subtitle": "Update your billing contact and payment details.",
+      "card": "Visa ending in 4242",
+      "details": "Expires 08/2027 · billing@acme.io",
+      "update": "Update card"
+    },
+    "invoices": {
+      "title": "Invoices",
+      "subtitle": "No invoices yet. Future invoices will appear here.",
+      "empty": "Invoices will be available after your first billing cycle."
+    }
+  },
+  "team": {
+    "eyebrow": "Team management",
+    "title": "Manage your team",
+    "subtitle": "Review team roles, adjust permissions, and remove access when needed. This is a mock flow with simulated updates.",
+    "memberCount": "{count, plural, one {# member} other {# members}}",
+    "memberFallback": "Member",
+    "workspaceLabel": "Workspace: {workspace}",
+    "membersTitle": "Members",
+    "upgradeForInvites": "Upgrade for invites",
+    "inviteMembers": "Invite members",
+    "empty": "No team members yet. Invite teammates to collaborate and assign roles.",
+    "featureGate": {
+      "title": "Role management",
+      "description": "Upgrade to Pro to edit roles and remove access across your team."
+    },
+    "statusLabel": "Status: {status}",
+    "status": {
+      "active": "Active",
+      "invited": "Invited"
+    },
+    "updating": "Updating...",
+    "roleLabel": "Role",
+    "remove": "Remove",
+    "modal": {
+      "title": "Remove team member",
+      "description": "Remove {memberName} from this workspace? They will lose access immediately.",
+      "cancel": "Cancel",
+      "removing": "Removing...",
+      "confirm": "Confirm remove"
+    },
+    "toasts": {
+      "roleUpdated": {
+        "title": "Role updated",
+        "description": "{memberName} is now {role}."
+      },
+      "memberRemoved": {
+        "title": "Member removed",
+        "description": "{memberName} no longer has access."
+      }
+    }
+  },
+  "roles": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "member": "Member",
+    "viewer": "Viewer"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "LanguageSwitcher": {
+    "label": "Dil",
+    "tr": "Türkçe",
+    "en": "İngilizce"
+  },
+  "Topbar": {
+    "dashboard": "Gösterge Paneli",
+    "overview": "Portföy Özeti",
+    "menu": "Menü",
+    "newReport": "Yeni rapor",
+    "signOut": "Çıkış yap",
+    "plan": "{plan} plan"
+  },
+  "Login": {
+    "welcomeBack": "Tekrar hoş geldin",
+    "title": "Çalışma alanına giriş yap",
+    "subtitle": "Kontrol paneline erişmek için e-posta ve şifreni kullan. Bu akış, simüle edilmiş yükleme ve hatalar içerir.",
+    "workEmail": "İş e-postası",
+    "password": "Şifre",
+    "submit": "Giriş yap",
+    "submitting": "Giriş yapılıyor...",
+    "needAccount": "Hesabın yok mu?",
+    "createOne": "Hesap oluştur"
+  }
+}

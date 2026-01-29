@@ -1,25 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
 import { useAuth } from "@/contexts/AuthContext";
+import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 
-const loginSchema = z.object({
-  email: z.string().email("Enter a valid email."),
-  password: z.string().min(6, "Password must be at least 6 characters."),
-});
-
-type LoginFormValues = z.infer<typeof loginSchema>;
+type LoginFormValues = {
+  email: string;
+  password: string;
+};
 
 export default function LoginPage() {
   const router = useRouter();
+  const locale = useLocale();
   const { isAuthenticated, isInitializing, loginWithEmail } = useAuth();
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const t = useTranslations("Login");
+
+  const signupHref = useMemo(
+    () => `/${locale}/signup`,
+    [locale]
+  );
+  const loginSchema = useMemo(
+    () =>
+      z.object({
+        email: z.string().email(t("validation.email")),
+        password: z.string().min(5, t("validation.password")),
+      }),
+    [t]
+  );
 
   const {
     register,
@@ -35,35 +50,33 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (!isInitializing && isAuthenticated) {
-      router.replace("/");
+      router.replace(`/${locale}/overview`);
     }
-  }, [isAuthenticated, isInitializing, router]);
+  }, [isAuthenticated, isInitializing, locale, router]);
 
   const onSubmit = async (values: LoginFormValues) => {
     setSubmitError(null);
     try {
       await loginWithEmail(values.email, values.password);
-      router.replace("/");
+      router.replace(`/${locale}/overview`);
     } catch (error) {
       setSubmitError(
-        error instanceof Error ? error.message : "Something went wrong."
+        error instanceof Error ? error.message : t("genericError")
       );
     }
   };
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-          Welcome back
-        </p>
-        <h1 className="mt-2 text-2xl font-semibold text-white">
-          Sign in to your workspace
-        </h1>
-        <p className="mt-2 text-sm text-slate-400">
-          Use your email and password to access the dashboard. This is a mock
-          flow with simulated loading and errors.
-        </p>
+      <div className="space-y-4">
+        <div className="flex items-center justify-between gap-4">
+          <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+            {t("welcomeBack")}
+          </p>
+          <LanguageSwitcher className="flex items-center gap-2" />
+        </div>
+        <h1 className="text-2xl font-semibold text-white">{t("title")}</h1>
+        <p className="text-sm text-slate-400">{t("subtitle")}</p>
       </div>
 
       <form
@@ -73,7 +86,7 @@ export default function LoginPage() {
       >
         <div className="space-y-1">
           <label className="text-xs font-medium text-slate-300" htmlFor="email">
-            Work email
+            {t("workEmail")}
           </label>
           <input
             id="email"
@@ -93,7 +106,7 @@ export default function LoginPage() {
             className="text-xs font-medium text-slate-300"
             htmlFor="password"
           >
-            Password
+            {t("password")}
           </label>
           <input
             id="password"
@@ -119,17 +132,17 @@ export default function LoginPage() {
           disabled={isSubmitting}
           className="w-full rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isSubmitting ? "Signing in..." : "Sign in"}
+          {isSubmitting ? t("submitting") : t("submit")}
         </button>
       </form>
 
       <div className="flex items-center justify-between text-xs text-slate-500">
-        <span>Need an account?</span>
+        <span>{t("needAccount")}</span>
         <Link
-          href="/signup"
+          href={signupHref}
           className="font-medium text-indigo-300 hover:text-indigo-200"
         >
-          Create one
+          {t("createOne")}
         </Link>
       </div>
     </div>

@@ -1,28 +1,32 @@
-export default function ProfileSettingsPage() {
+import { getTranslations } from "next-intl/server";
+
+export default async function ProfileSettingsPage() {
+  const t = await getTranslations("settingsProfile");
+
   return (
     <div className="space-y-6">
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
-        <h2 className="text-lg font-semibold text-white">Profile</h2>
+        <h2 className="text-lg font-semibold text-white">{t("title")}</h2>
         <p className="mt-1 text-sm text-slate-400">
-          Manage your personal details and notification preferences.
+          {t("subtitle")}
         </p>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1fr,2fr]">
           <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-4">
             <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-              Profile photo
+              {t("photoLabel")}
             </p>
             <div className="mt-4 flex items-center gap-4">
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-800 text-sm font-semibold text-slate-200">
                 ML
               </div>
               <div className="space-y-2 text-xs text-slate-500">
-                <p>Upload a square PNG or JPG.</p>
+                <p>{t("photoHint")}</p>
                 <button
                   type="button"
                   className="rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-200 transition hover:bg-slate-900"
                 >
-                  Change photo
+                  {t("photoAction")}
                 </button>
               </div>
             </div>
@@ -35,7 +39,7 @@ export default function ProfileSettingsPage() {
                   htmlFor="fullName"
                   className="text-xs font-medium text-slate-300"
                 >
-                  Full name
+                  {t("fullNameLabel")}
                 </label>
                 <input
                   id="fullName"
@@ -48,7 +52,7 @@ export default function ProfileSettingsPage() {
                   htmlFor="title"
                   className="text-xs font-medium text-slate-300"
                 >
-                  Title
+                  {t("titleLabel")}
                 </label>
                 <input
                   id="title"
@@ -64,7 +68,7 @@ export default function ProfileSettingsPage() {
                   htmlFor="email"
                   className="text-xs font-medium text-slate-300"
                 >
-                  Email
+                  {t("emailLabel")}
                 </label>
                 <input
                   id="email"
@@ -78,7 +82,7 @@ export default function ProfileSettingsPage() {
                   htmlFor="timezone"
                   className="text-xs font-medium text-slate-300"
                 >
-                  Timezone
+                  {t("timezoneLabel")}
                 </label>
                 <select
                   id="timezone"
@@ -100,13 +104,13 @@ export default function ProfileSettingsPage() {
                 type="button"
                 className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-400"
               >
-                Save changes
+                {t("save")}
               </button>
               <button
                 type="button"
                 className="rounded-lg border border-slate-800 px-4 py-2 text-sm text-slate-300 transition hover:bg-slate-900"
               >
-                Reset
+                {t("reset")}
               </button>
             </div>
           </div>
@@ -114,15 +118,17 @@ export default function ProfileSettingsPage() {
       </section>
 
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
-        <h3 className="text-lg font-semibold text-white">Notifications</h3>
+        <h3 className="text-lg font-semibold text-white">
+          {t("notificationsTitle")}
+        </h3>
         <p className="mt-1 text-sm text-slate-400">
-          Choose how you would like to be notified. These settings are UI-only.
+          {t("notificationsSubtitle")}
         </p>
         <div className="mt-6 space-y-4">
           {[
-            "Weekly performance summaries",
-            "Critical workflow alerts",
-            "New team member invites",
+            t("notifications.weekly"),
+            t("notifications.critical"),
+            t("notifications.invites"),
           ].map((item) => (
             <label
               key={item}

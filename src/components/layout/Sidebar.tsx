@@ -1,14 +1,15 @@
- "use client";
+"use client";
 
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 
 const navigation = [
-  { label: "Overview", href: "/" },
-  { label: "Team", href: "/team" },
-  { label: "Accounts", href: "/accounts" },
-  { label: "Billing", href: "/billing" },
-  { label: "Reports", href: "/reports" },
-  { label: "Settings", href: "/settings" },
+  { key: "overview", href: "/overview" },
+  { key: "team", href: "/team" },
+  { key: "accounts", href: "/accounts" },
+  { key: "billing", href: "/billing" },
+  { key: "reports", href: "/reports" },
+  { key: "settings", href: "/settings" },
 ];
 
 type SidebarProps = {
@@ -17,6 +18,8 @@ type SidebarProps = {
 };
 
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
+  const tSidebar = useTranslations("sidebar");
+
   return (
     <>
       <aside className="hidden w-64 flex-col border-r border-slate-800 bg-slate-950 px-4 py-6 lg:flex">
@@ -36,14 +39,14 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       >
         <div className="flex items-center justify-between px-2">
           <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-            Navigation
+            {tSidebar("navigationLabel")}
           </p>
           <button
             type="button"
             onClick={onClose}
             className="rounded-md border border-slate-800 px-2 py-1 text-xs text-slate-300 transition hover:bg-slate-900"
           >
-            Close
+            {tSidebar("close")}
           </button>
         </div>
         <div className="mt-4 flex flex-1 flex-col">
@@ -55,6 +58,12 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 }
 
 function SidebarContent() {
+  const locale = useLocale();
+  const tNav = useTranslations("nav");
+  const tSidebar = useTranslations("sidebar");
+  const localizedHref = (href: string) =>
+    `/${locale}${href === "/" ? "" : href}`;
+
   return (
     <>
       <div className="mb-8 flex items-center gap-3 px-2">
@@ -63,7 +72,7 @@ function SidebarContent() {
         </div>
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-            Workspace
+            {tSidebar("workspaceLabel")}
           </p>
           <p className="text-sm font-semibold text-slate-100">
             Acme Enterprise
@@ -74,19 +83,21 @@ function SidebarContent() {
       <nav className="flex flex-col gap-1">
         {navigation.map((item) => (
           <Link
-            key={item.label}
-            href={item.href}
+            key={item.key}
+            href={localizedHref(item.href)}
             className="rounded-lg px-3 py-2 text-sm text-slate-300 transition hover:bg-slate-900 hover:text-slate-100"
           >
-            {item.label}
+            {tNav(item.key)}
           </Link>
         ))}
       </nav>
 
       <div className="mt-auto rounded-xl border border-slate-800 bg-slate-900/40 p-4 text-sm text-slate-300">
-        <p className="font-semibold text-slate-100">Plan: Enterprise</p>
+        <p className="font-semibold text-slate-100">
+          {tSidebar("planLabel", { plan: tSidebar("planEnterprise") })}
+        </p>
         <p className="mt-1 text-xs text-slate-500">
-          12 seats remaining · Renews Aug 2026
+          {tSidebar("seatsRemaining", { count: 12 })}
         </p>
       </div>
     </>

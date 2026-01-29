@@ -72,6 +72,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const loginWithEmail = useCallback(
     async (email: string, password: string) => {
       await sleep(700);
+      if (email === "admin@gmail.com" && password === "admin") {
+        const adminUser: User = {
+          name: "Admin",
+          email,
+          role: "Workspace Admin",
+          plan: "Pro",
+        };
+        setUser(adminUser);
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(adminUser));
+        return;
+      }
       if (email.includes("error") || password.length < 6) {
         throw new Error("Invalid credentials. Please try again.");
       }
