@@ -316,6 +316,12 @@
     "updating": "Updating...",
     "roleLabel": "Role",
     "remove": "Remove",
+    "inviteEmail": "Email",
+    "inviteName": "Full name",
+    "addInvite": "Send invite",
+    "inviteSuccess": "Invite sent",
+    "editName": "Edit name",
+    "saveName": "Save",
     "modal": {
       "title": "Remove team member",
       "description": "Remove {memberName} from this workspace? They will lose access immediately.",
@@ -327,6 +333,10 @@
       "roleUpdated": {
         "title": "Role updated",
         "description": "{memberName} is now {role}."
+      },
+      "nameUpdated": {
+        "title": "Name updated",
+        "description": "Member name saved."
       },
       "memberRemoved": {
         "title": "Member removed",

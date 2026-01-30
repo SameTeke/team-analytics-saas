@@ -78,7 +78,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => removeToast(toast.id)}
-                className="text-xs text-slate-400 transition hover:text-slate-200"
+                className="text-xs text-slate-300 transition hover:text-slate-200"
               >
                 Dismiss
               </button>

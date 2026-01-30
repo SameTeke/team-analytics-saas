@@ -24,13 +24,13 @@ export default function SettingsLayout({
   return (
     <section className="space-y-8">
       <header className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
-        <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+        <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
           {t("eyebrow")}
         </p>
         <h1 className="mt-2 text-2xl font-semibold text-white">
           {t("title")}
         </h1>
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="mt-2 text-sm text-slate-300">
           {t("subtitle")}
         </p>
         <nav className="mt-6 flex flex-wrap gap-2">

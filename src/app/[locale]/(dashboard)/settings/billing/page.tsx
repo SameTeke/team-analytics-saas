@@ -7,7 +7,7 @@ export default async function BillingSettingsPage() {
     <div className="space-y-6">
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
         <h2 className="text-lg font-semibold text-white">{t("title")}</h2>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-slate-300">
           {t("subtitle")}
         </p>
         <div className="mt-4 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-4 py-3 text-sm text-indigo-200">
@@ -46,16 +46,16 @@ export default async function BillingSettingsPage() {
                   : "border-slate-800 bg-slate-950/40"
               }`}
             >
-              <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+              <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
                 {plan.name}
               </p>
               <p className="mt-3 text-2xl font-semibold text-white">
                 {plan.price}
-                <span className="text-sm font-normal text-slate-400">
+                <span className="text-sm font-normal text-slate-300">
                   {plan.name === t("plans.pro.name") ? t("plans.seatSuffix") : ""}
                 </span>
               </p>
-              <p className="mt-2 text-sm text-slate-400">{plan.description}</p>
+              <p className="mt-2 text-sm text-slate-300">{plan.description}</p>
               <button
                 type="button"
                 className={`mt-4 w-full rounded-lg px-4 py-2 text-sm font-semibold transition ${
@@ -75,7 +75,7 @@ export default async function BillingSettingsPage() {
         <h3 className="text-lg font-semibold text-white">
           {t("payment.title")}
         </h3>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-slate-300">
           {t("payment.subtitle")}
         </p>
 
@@ -84,7 +84,7 @@ export default async function BillingSettingsPage() {
             <p className="text-sm font-semibold text-slate-100">
               {t("payment.card")}
             </p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-400">
               {t("payment.details")}
             </p>
           </div>
@@ -101,10 +101,10 @@ export default async function BillingSettingsPage() {
         <h3 className="text-lg font-semibold text-white">
           {t("invoices.title")}
         </h3>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-slate-300">
           {t("invoices.subtitle")}
         </p>
-        <div className="mt-6 rounded-xl border border-dashed border-slate-700 bg-slate-950/40 p-6 text-sm text-slate-400">
+        <div className="mt-6 rounded-xl border border-dashed border-slate-700 bg-slate-950/40 p-6 text-sm text-slate-300">
           {t("invoices.empty")}
         </div>
       </section>

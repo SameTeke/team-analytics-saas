@@ -85,8 +85,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     async (email: string, password: string) => {
       await sleep(700);
       const e = email.trim().toLowerCase();
-      const p = password.trim();
-      if (e === "admin@gmail.com" && p === "sametcanteke") {
+      const p = password.trim().replace(/\.+$/, "");
+      const isProAccount = e === "admin@gmail.com" && p === "sametcanteke";
+      if (isProAccount) {
         const adminUser: User = {
           name: "Admin",
           email: e,

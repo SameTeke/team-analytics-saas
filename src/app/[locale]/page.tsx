@@ -10,7 +10,7 @@ export default function HomePage() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-6 py-16">
       <h1 className="text-3xl font-semibold text-white">{t("title")}</h1>
-      <p className="mt-3 text-sm text-slate-400">{t("subtitle")}</p>
+      <p className="mt-3 text-sm text-slate-300">{t("subtitle")}</p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
           href={`/${locale}/login`}

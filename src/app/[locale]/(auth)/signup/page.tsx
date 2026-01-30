@@ -82,13 +82,13 @@ export default function SignupPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+        <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
           {t("eyebrow")}
         </p>
         <h1 className="mt-2 text-2xl font-semibold text-white">
           {t("title")}
         </h1>
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="mt-2 text-sm text-slate-300">
           {t("subtitle")}
         </p>
       </div>
@@ -189,7 +189,7 @@ export default function SignupPage() {
         </button>
       </form>
 
-      <div className="flex items-center justify-between text-xs text-slate-500">
+      <div className="flex items-center justify-between text-xs text-slate-400">
         <span>{t("hasAccount")}</span>
         <Link
           href={loginHref}

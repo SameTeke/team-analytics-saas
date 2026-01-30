@@ -39,7 +39,7 @@ export default function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   return (
     <label className={className}>
       <span className="sr-only">{t("language")}</span>
-      <span className="text-xs font-medium text-slate-400">
+      <span className="text-xs font-medium text-slate-300">
         {t("language")}
       </span>
       <select

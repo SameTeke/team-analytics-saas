@@ -7,7 +7,7 @@ export default async function WorkspaceSettingsPage() {
     <div className="space-y-6">
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
         <h2 className="text-lg font-semibold text-white">{t("title")}</h2>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-slate-300">
           {t("subtitle")}
         </p>
 
@@ -83,7 +83,7 @@ export default async function WorkspaceSettingsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-medium text-slate-100">{t("ssoTitle")}</p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-400">
                   {t("ssoSubtitle")}
                 </p>
               </div>

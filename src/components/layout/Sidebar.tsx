@@ -38,7 +38,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         }`}
       >
         <div className="flex items-center justify-between px-2">
-          <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+          <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
             {tSidebar("navigationLabel")}
           </p>
           <button
@@ -71,7 +71,7 @@ function SidebarContent() {
           AC
         </div>
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+          <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
             {tSidebar("workspaceLabel")}
           </p>
           <p className="text-sm font-semibold text-slate-100">
@@ -96,7 +96,7 @@ function SidebarContent() {
         <p className="font-semibold text-slate-100">
           {tSidebar("planLabel", { plan: tSidebar("planEnterprise") })}
         </p>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-slate-400">
           {tSidebar("seatsRemaining", { count: 12 })}
         </p>
       </div>

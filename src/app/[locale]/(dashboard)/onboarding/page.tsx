@@ -48,17 +48,17 @@ export default function OnboardingPage() {
   return (
     <div className="space-y-8">
       <header className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
-        <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+        <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
           {t("eyebrow")}
         </p>
         <h1 className="mt-2 text-2xl font-semibold text-white">
           {t("title")}
         </h1>
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="mt-2 text-sm text-slate-300">
           {t("subtitle")}
         </p>
         <div className="mt-6 space-y-2">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex items-center justify-between text-xs text-slate-300">
             <span>{t("stepProgress", { current: currentStep + 1, total: steps.length })}</span>
             <span>{step.title}</span>
           </div>
@@ -68,7 +68,7 @@ export default function OnboardingPage() {
               style={{ width: `${progress}%` }}
             />
           </div>
-          <div className="grid gap-2 text-xs text-slate-500 sm:grid-cols-3">
+          <div className="grid gap-2 text-xs text-slate-300 sm:grid-cols-3">
             {steps.map((item, index) => (
               <div
                 key={item.id}
@@ -92,7 +92,7 @@ export default function OnboardingPage() {
               <h2 className="text-lg font-semibold text-white">
                 {t("workspace.title")}
               </h2>
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-slate-300">
                 {t("workspace.subtitle")}
               </p>
             </div>
@@ -136,7 +136,7 @@ export default function OnboardingPage() {
               </div>
             </div>
             {!canContinueWorkspace ? (
-              <div className="rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 text-xs text-slate-400">
+              <div className="rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 text-xs text-slate-300">
                 {t("workspace.validation")}
               </div>
             ) : null}
@@ -149,7 +149,7 @@ export default function OnboardingPage() {
               <h2 className="text-lg font-semibold text-white">
                 {t("invite.title")}
               </h2>
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-slate-300">
                 {t("invite.subtitle")}
               </p>
             </div>
@@ -170,7 +170,7 @@ export default function OnboardingPage() {
             </div>
 
             {invites.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-700 bg-slate-950/50 p-6 text-sm text-slate-400">
+              <div className="rounded-xl border border-dashed border-slate-700 bg-slate-950/50 p-6 text-sm text-slate-300">
                 {t("invite.empty")}
               </div>
             ) : (
@@ -184,7 +184,7 @@ export default function OnboardingPage() {
                     <button
                       type="button"
                       onClick={() => removeInvite(email)}
-                      className="text-xs text-slate-400 transition hover:text-slate-200"
+                      className="text-xs text-slate-300 transition hover:text-slate-200"
                     >
                       {t("invite.remove")}
                     </button>
@@ -201,26 +201,26 @@ export default function OnboardingPage() {
               <h2 className="text-lg font-semibold text-white">
                 {t("finish.title")}
               </h2>
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-slate-300">
                 {t("finish.subtitle")}
               </p>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-4">
-                <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+                <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
                   {t("finish.workspaceLabel")}
                 </p>
                 <p className="mt-2 text-sm font-semibold text-white">
                   {workspaceName || t("finish.workspaceNameFallback")}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-300">
                   {t("finish.teamSize", {
                     teamSize: workspaceSize || t("finish.teamSizeNotSpecified"),
                   })}
                 </p>
               </div>
               <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-4">
-                <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+                <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
                   {t("finish.invitesLabel")}
                 </p>
                 <p className="mt-2 text-sm font-semibold text-white">
@@ -228,12 +228,12 @@ export default function OnboardingPage() {
                     ? t("finish.noInvites")
                     : t("finish.pendingInvites", { count: invites.length })}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-300">
                   {t("finish.invitesHint")}
                 </p>
               </div>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-4 text-sm text-slate-400">
+            <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-4 text-sm text-slate-300">
               {t("finish.footer")}
             </div>
           </div>

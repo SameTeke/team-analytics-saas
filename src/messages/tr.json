@@ -316,6 +316,12 @@
     "updating": "Güncelleniyor...",
     "roleLabel": "Rol",
     "remove": "Kaldır",
+    "inviteEmail": "E-posta",
+    "inviteName": "Ad soyad",
+    "addInvite": "Davet gönder",
+    "inviteSuccess": "Davet gönderildi",
+    "editName": "İsmi düzenle",
+    "saveName": "Kaydet",
     "modal": {
       "title": "Takım üyesini kaldır",
       "description": "{memberName} bu çalışma alanından kaldırılsın mı? Erişimi hemen kaldırılacak.",
@@ -327,6 +333,10 @@
       "roleUpdated": {
         "title": "Rol güncellendi",
         "description": "{memberName} artık {role}."
+      },
+      "nameUpdated": {
+        "title": "İsim güncellendi",
+        "description": "Üye adı kaydedildi."
       },
       "memberRemoved": {
         "title": "Üye kaldırıldı",

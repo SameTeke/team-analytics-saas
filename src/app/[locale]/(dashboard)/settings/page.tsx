@@ -7,20 +7,20 @@ export default async function ProfileSettingsPage() {
     <div className="space-y-6">
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
         <h2 className="text-lg font-semibold text-white">{t("title")}</h2>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-slate-300">
           {t("subtitle")}
         </p>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1fr,2fr]">
           <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-4">
-            <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+            <p className="text-xs uppercase tracking-[0.2em] text-slate-300">
               {t("photoLabel")}
             </p>
             <div className="mt-4 flex items-center gap-4">
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-800 text-sm font-semibold text-slate-200">
                 ML
               </div>
-              <div className="space-y-2 text-xs text-slate-500">
+              <div className="space-y-2 text-xs text-slate-300">
                 <p>{t("photoHint")}</p>
                 <button
                   type="button"
@@ -74,7 +74,7 @@ export default async function ProfileSettingsPage() {
                   id="email"
                   defaultValue="maya@acme.io"
                   disabled
-                  className="w-full rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 text-sm text-slate-400"
+                  className="w-full rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 text-sm text-slate-300"
                 />
               </div>
               <div className="space-y-1">
@@ -121,7 +121,7 @@ export default async function ProfileSettingsPage() {
         <h3 className="text-lg font-semibold text-white">
           {t("notificationsTitle")}
         </h3>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-slate-300">
           {t("notificationsSubtitle")}
         </p>
         <div className="mt-6 space-y-4">

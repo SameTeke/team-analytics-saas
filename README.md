@@ -1,6 +1,6 @@
 # Team Analytics SaaS (Portfolio Demo)
 
-🔗 **Live Demo:** https://team-analytics-saas.vercel.app/
+🔗 **Live Demo:** https://team-analytics-saas.vercel.app/tr
 
 
 A fictional B2B SaaS application that helps teams track productivity and activity metrics.

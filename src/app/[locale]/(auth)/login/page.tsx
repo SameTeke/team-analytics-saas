@@ -74,14 +74,14 @@ export default function LoginPage() {
     <div className="space-y-6">
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-4">
-          <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+          <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
             {t("welcomeBack")}
           </p>
           <LanguageSwitcher className="flex items-center gap-2" />
         </div>
         <h1 className="text-2xl font-semibold text-white">{t("title")}</h1>
-        <p className="text-sm text-slate-400">{t("subtitle")}</p>
-        <p className="mt-3 rounded-lg border border-slate-700 bg-slate-900/50 px-3 py-2 text-xs text-slate-400">
+        <p className="text-sm text-slate-300">{t("subtitle")}</p>
+        <p className="mt-3 rounded-lg border border-slate-700 bg-slate-900/50 px-3 py-2 text-xs text-slate-300">
           {t("proHint")}
         </p>
       </div>
@@ -143,7 +143,7 @@ export default function LoginPage() {
         </button>
       </form>
 
-      <div className="flex items-center justify-between text-xs text-slate-500">
+      <div className="flex items-center justify-between text-xs text-slate-400">
         <span>{t("needAccount")}</span>
         <Link
           href={signupHref}

@@ -24,6 +24,11 @@ export default function TeamPage() {
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [removeTarget, setRemoveTarget] = useState<TeamMember | null>(null);
   const [isRemoving, setIsRemoving] = useState(false);
+  const [showInviteForm, setShowInviteForm] = useState(false);
+  const [inviteEmail, setInviteEmail] = useState("");
+  const [inviteName, setInviteName] = useState("");
+  const [editingMemberId, setEditingMemberId] = useState<string | null>(null);
+  const [editingName, setEditingName] = useState("");
 
   const billingHref = `/${locale}/billing`;
 
@@ -34,6 +39,7 @@ export default function TeamPage() {
       try {
         const payload = await fetchJson<TeamResponse>("/api/team", {
           signal: controller.signal,
+          cache: "no-store",
         });
         setMembers(payload.data.members);
       } catch (error) {
@@ -106,19 +112,65 @@ export default function TeamPage() {
     }, 700);
   };
 
+  const handleInvite = () => {
+    const email = inviteEmail.trim();
+    const name = (inviteName.trim() || email.split("@")[0] || "Üye").trim() || email;
+    if (!email) {
+      return;
+    }
+    const newMember: TeamMember = {
+      id: `member-invite-${Date.now()}`,
+      name: name || email,
+      email,
+      role: "Member",
+      status: "invited",
+    };
+    setMembers((prev) => [...prev, newMember]);
+    setInviteEmail("");
+    setInviteName("");
+    setShowInviteForm(false);
+    addToast({
+      title: t("inviteSuccess"),
+      description: `${name || email} (${email})`,
+      variant: "success",
+    });
+  };
+
+  const startEditName = (member: TeamMember) => {
+    setEditingMemberId(member.id);
+    setEditingName(member.name);
+  };
+
+  const saveEditName = () => {
+    if (editingMemberId && editingName.trim()) {
+      setMembers((prev) =>
+        prev.map((m) =>
+          m.id === editingMemberId ? { ...m, name: editingName.trim() } : m
+        )
+      );
+      addToast({
+        title: t("toasts.nameUpdated.title"),
+        description: t("toasts.nameUpdated.description"),
+        variant: "success",
+      });
+    }
+    setEditingMemberId(null);
+    setEditingName("");
+  };
+
   return (
     <section className="space-y-8">
       <header className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
-        <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+        <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
           {t("eyebrow")}
         </p>
         <h1 className="mt-2 text-2xl font-semibold text-white">
           {t("title")}
         </h1>
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="mt-2 text-sm text-slate-300">
           {t("subtitle")}
         </p>
-        <div className="mt-4 flex items-center gap-3 text-xs text-slate-500">
+        <div className="mt-4 flex items-center gap-3 text-xs text-slate-400">
           <span>{memberCountLabel}</span>
           <span className="h-1 w-1 rounded-full bg-slate-600" />
           <span>{t("workspaceLabel", { workspace: "Acme Enterprise" })}</span>
@@ -141,8 +193,8 @@ export default function TeamPage() {
             ) : null}
             <button
               type="button"
-              disabled={!isPro}
-              className="rounded-lg border border-slate-800 px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
+              onClick={() => setShowInviteForm((v) => !v)}
+              className="rounded-lg border border-slate-800 px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-900"
             >
               {t("inviteMembers")}
             </button>
@@ -164,28 +216,125 @@ export default function TeamPage() {
               </div>
             ))}
           </div>
-        ) : !hasMembers ? (
-          <div className="mt-6 rounded-xl border border-dashed border-slate-700 bg-slate-950/40 p-6 text-sm text-slate-400">
+        ) : !hasMembers && !showInviteForm ? (
+          <div className="mt-6 rounded-xl border border-dashed border-slate-700 bg-slate-950/40 p-6 text-sm text-slate-300">
             {t("empty")}
           </div>
-        ) : (
-          <FeatureGate
-            isLocked={!isPro}
-            title={t("featureGate.title")}
-            description={t("featureGate.description")}
-          >
-            <div className="mt-6 space-y-3">
-              {members.map((member) => (
+        ) : null}
+
+        {showInviteForm ? (
+          <div className="mt-6 flex flex-wrap items-end gap-3 rounded-xl border border-slate-800 bg-slate-950/40 p-4">
+            <div className="min-w-[200px]">
+              <label className="mb-1 block text-xs font-medium text-slate-400">
+                {t("inviteName")}
+              </label>
+              <input
+                type="text"
+                value={inviteName}
+                onChange={(e) => setInviteName(e.target.value)}
+                placeholder={t("inviteName")}
+                className="w-full rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+            <div className="min-w-[220px]">
+              <label className="mb-1 block text-xs font-medium text-slate-400">
+                {t("inviteEmail")}
+              </label>
+              <input
+                type="email"
+                value={inviteEmail}
+                onChange={(e) => setInviteEmail(e.target.value)}
+                placeholder="ornek@email.com"
+                className="w-full rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={handleInvite}
+              disabled={!inviteEmail.trim()}
+              className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {t("addInvite")}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setShowInviteForm(false);
+                setInviteEmail("");
+                setInviteName("");
+              }}
+              className="rounded-lg border border-slate-800 px-4 py-2 text-sm text-slate-300 transition hover:bg-slate-800"
+            >
+              {t("modal.cancel")}
+            </button>
+          </div>
+        ) : null}
+
+        {hasMembers
+          ? (
+            <FeatureGate
+              isLocked={!isPro}
+              title={t("featureGate.title")}
+              description={t("featureGate.description")}
+            >
+              <div className="mt-6 space-y-3">
+                {members.map((member) => (
                 <div
                   key={member.id}
                   className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-800 bg-slate-950/40 px-4 py-4"
                 >
-                  <div>
-                    <p className="text-sm font-semibold text-slate-100">
-                      {member.name}
-                    </p>
-                    <p className="text-xs text-slate-500">{member.email}</p>
-                    <p className="mt-1 text-xs text-slate-500">
+                  <div className="min-w-0 flex-1">
+                    {editingMemberId === member.id ? (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <input
+                          type="text"
+                          value={editingName}
+                          onChange={(e) => setEditingName(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") saveEditName();
+                            if (e.key === "Escape") {
+                              setEditingMemberId(null);
+                              setEditingName("");
+                            }
+                          }}
+                          className="rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
+                          autoFocus
+                        />
+                        <button
+                          type="button"
+                          onClick={saveEditName}
+                          className="rounded-lg bg-indigo-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-400"
+                        >
+                          {t("saveName")}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingMemberId(null);
+                            setEditingName("");
+                          }}
+                          className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-400 hover:bg-slate-800"
+                        >
+                          {t("modal.cancel")}
+                        </button>
+                      </div>
+                    ) : (
+                      <p className="flex items-center gap-2">
+                        <span className="text-sm font-semibold text-slate-100">
+                          {member.name}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => startEditName(member)}
+                          className="text-xs text-slate-500 hover:text-slate-300"
+                          aria-label={t("editName")}
+                        >
+                          {t("editName")}
+                        </button>
+                      </p>
+                    )}
+                    <p className="text-xs text-slate-400">{member.email}</p>
+                    <p className="mt-1 text-xs text-slate-400">
                       {t("statusLabel", {
                         status:
                           member.status === "active"
@@ -195,7 +344,7 @@ export default function TeamPage() {
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
-                    <div className="text-xs text-slate-500">
+                    <div className="text-xs text-slate-400">
                       {updatingId === member.id
                         ? t("updating")
                         : t("roleLabel")}
@@ -210,6 +359,7 @@ export default function TeamPage() {
                       }
                       disabled={!isPro}
                       className="rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+                      aria-label={t("roleLabel")}
                     >
                       {roleOptions.map((role) => (
                         <option key={role} value={role}>
@@ -227,10 +377,11 @@ export default function TeamPage() {
                     </button>
                   </div>
                 </div>
-              ))}
-            </div>
-          </FeatureGate>
-        )}
+                ))}
+              </div>
+            </FeatureGate>
+            )
+          : null}
       </div>
 
       {removeTarget ? (
@@ -239,7 +390,7 @@ export default function TeamPage() {
             <h3 className="text-lg font-semibold text-white">
               {t("modal.title")}
             </h3>
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-slate-300">
               {t("modal.description", { memberName: removeTarget.name })}
             </p>
             <div className="mt-6 flex items-center justify-end gap-3">
