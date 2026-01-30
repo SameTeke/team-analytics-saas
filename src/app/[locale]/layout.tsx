@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 const locales = ["en", "tr"] as const;
@@ -24,7 +23,10 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const messages = await getMessages();
+  const messages =
+    locale === "en"
+      ? (await import("@/messages/en.json")).default
+      : (await import("@/messages/tr.json")).default;
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>

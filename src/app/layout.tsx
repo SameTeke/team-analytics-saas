@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ToastProvider } from "@/components/ui/ToastProvider";
@@ -15,13 +15,17 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "Acme Cloud Console",
-    template: "%s | Acme Cloud Console",
-  },
-  description: "B2B SaaS dashboard starter layout.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: "common" });
+  return {
+    title: {
+      default: t("appTitle"),
+      template: `%s | ${t("appTitle")}`,
+    },
+    description: t("appDescription"),
+  };
+}
 
 export default async function RootLayout({
   children,

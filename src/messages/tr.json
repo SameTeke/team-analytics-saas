@@ -11,11 +11,15 @@
   "common": {
     "language": "Dil",
     "tr": "Türkçe",
-    "en": "İngilizce"
+    "en": "İngilizce",
+    "appTitle": "Acme Cloud Console",
+    "appDescription": "B2B SaaS gösterge paneli başlangıç düzeni."
   },
   "home": {
     "title": "Acme Cloud Console'a hoş geldin",
-    "subtitle": "Bir çalışma alanı görünümü seç veya kontrol paneline devam et."
+    "subtitle": "Bir çalışma alanı görünümü seç veya kontrol paneline devam et.",
+    "signIn": "Giriş yap",
+    "goToOverview": "Gösterge paneline git"
   },
   "LanguageSwitcher": {
     "label": "Dil",
@@ -44,6 +48,11 @@
       "email": "Geçerli bir e-posta gir.",
       "password": "Şifre en az 5 karakter olmalı."
     },
+    "placeholderEmail": "siz@sirket.com",
+    "errors": {
+      "invalidCredentials": "Geçersiz giriş bilgileri. Lütfen tekrar dene."
+    },
+    "proHint": "Pro sürümünü görmek için bu kullanıcı adı ve şifreyi girin: Kullanıcı adı admin@gmail.com, şifre sametcanteke.",
     "genericError": "Bir şeyler ters gitti."
   },
   "Signup": {
@@ -64,6 +73,12 @@
       "password": "En az 8 karakter kullan.",
       "confirmPassword": "Şifreni doğrula.",
       "passwordMatch": "Şifreler eşleşmiyor."
+    },
+    "placeholderName": "Ad Soyad",
+    "placeholderEmail": "siz@sirket.com",
+    "errors": {
+      "emailTaken": "Bu e-posta adresi zaten kullanımda.",
+      "passwordTooShort": "Şifre en az 8 karakter olmalı."
     },
     "genericError": "Bir şeyler ters gitti."
   },
@@ -135,7 +150,7 @@
     }
   },
   "onboarding": {
-    "eyebrow": "Onboarding",
+    "eyebrow": "Kurulum",
     "title": "Çalışma alanını kuralım",
     "subtitle": "Kontrol panelini kişiselleştirmek ve ekibini davet etmek için kısa bir kurulum akışı.",
     "steps": {
@@ -156,9 +171,11 @@
         "51-200": "51-200",
         "200+": "200+"
       },
-      "validation": "Devam etmek için çalışma alanı adı gir."
+      "validation": "Devam etmek için çalışma alanı adı gir.",
+      "placeholderName": "Örn. Acme Şirketi"
     },
     "invite": {
+      "placeholderEmail": "isim@sirket.com",
       "title": "Takım üyelerini davet et",
       "subtitle": "Şimdi ekip arkadaşlarını ekle veya daha sonra davet et. E-postalar bu örnek akışta yerelde saklanır.",
       "addButton": "Davet ekle",
@@ -175,7 +192,8 @@
       "noInvites": "Henüz davet yok",
       "pendingInvites": "{count} bekliyor",
       "invitesHint": "Davetleri istediğin zaman ekleyip kaldırabilirsin.",
-      "footer": "Her şey hazır. Raporlarını ve ekip çalışma alanını keşfetmek için kontrol paneline geç."
+      "footer": "Her şey hazır. Raporlarını ve ekip çalışma alanını keşfetmek için kontrol paneline geç.",
+      "workspaceNameFallback": "Acme Enterprise"
     },
     "actions": {
       "back": "Geri",
@@ -243,7 +261,7 @@
   "billing": {
     "title": "Faturalandırma",
     "subtitle": "Planını, ödeme yöntemini ve fatura geçmişini gözden geçir. Sadece arayüz.",
-    "proHint": "En üst paketi kullanmak için <email>admin@gmail.com</email> / <password>admin</password> ile giriş yapabilirsiniz.",
+    "proHint": "En üst paketi kullanmak için <email>admin@gmail.com</email> / <password>sametcanteke</password> ile giriş yapabilirsiniz.",
     "plans": {
       "free": {
         "name": "Ücretsiz",

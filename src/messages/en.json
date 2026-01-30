@@ -11,11 +11,15 @@
   "common": {
     "language": "Language",
     "tr": "Turkish",
-    "en": "English"
+    "en": "English",
+    "appTitle": "Acme Cloud Console",
+    "appDescription": "B2B SaaS dashboard starter layout."
   },
   "home": {
     "title": "Welcome to Acme Cloud Console",
-    "subtitle": "Choose a workspace view or continue to your dashboard."
+    "subtitle": "Choose a workspace view or continue to your dashboard.",
+    "signIn": "Sign in",
+    "goToOverview": "Go to dashboard"
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -44,6 +48,11 @@
       "email": "Enter a valid email.",
       "password": "Password must be at least 5 characters."
     },
+    "placeholderEmail": "you@company.com",
+    "errors": {
+      "invalidCredentials": "Invalid credentials. Please try again."
+    },
+    "proHint": "To see the Pro version, use this username and password: Username admin@gmail.com, password sametcanteke.",
     "genericError": "Something went wrong."
   },
   "Signup": {
@@ -64,6 +73,12 @@
       "password": "Use at least 8 characters.",
       "confirmPassword": "Confirm your password.",
       "passwordMatch": "Passwords do not match."
+    },
+    "placeholderName": "Avery Jordan",
+    "placeholderEmail": "you@company.com",
+    "errors": {
+      "emailTaken": "This email is already in use.",
+      "passwordTooShort": "Password must be at least 8 characters."
     },
     "genericError": "Something went wrong."
   },
@@ -156,9 +171,11 @@
         "51-200": "51-200",
         "200+": "200+"
       },
-      "validation": "Enter a workspace name to continue."
+      "validation": "Enter a workspace name to continue.",
+      "placeholderName": "Acme Enterprise"
     },
     "invite": {
+      "placeholderEmail": "name@company.com",
       "title": "Invite team members",
       "subtitle": "Add colleagues now or skip and invite later. Emails are stored locally in this mock flow.",
       "addButton": "Add invite",
@@ -175,7 +192,8 @@
       "noInvites": "No invites yet",
       "pendingInvites": "{count} pending",
       "invitesHint": "You can add or remove invites anytime.",
-      "footer": "Everything is ready. Head to the dashboard to start exploring your reports and team workspace."
+      "footer": "Everything is ready. Head to the dashboard to start exploring your reports and team workspace.",
+      "workspaceNameFallback": "Acme Enterprise"
     },
     "actions": {
       "back": "Back",
@@ -243,7 +261,7 @@
   "billing": {
     "title": "Billing",
     "subtitle": "Review your plan, payment method, and invoice history. UI only.",
-    "proHint": "Use <email>admin@gmail.com</email> / <password>admin</password> to access the top plan.",
+    "proHint": "Use <email>admin@gmail.com</email> / <password>sametcanteke</password> to access the top plan.",
     "plans": {
       "free": {
         "name": "Free",

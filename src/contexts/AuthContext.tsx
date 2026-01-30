@@ -34,6 +34,13 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
+/** Error codes thrown by login/signup; map to translation keys in UI. */
+export const AUTH_ERROR_CODES = {
+  INVALID_CREDENTIALS: "AUTH_INVALID_CREDENTIALS",
+  EMAIL_TAKEN: "AUTH_EMAIL_TAKEN",
+  PASSWORD_TOO_SHORT: "AUTH_PASSWORD_TOO_SHORT",
+} as const;
+
 const STORAGE_KEY = "mock-auth-user";
 
 const mockUser: User = {
@@ -56,7 +63,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored) {
       try {
-        setUser(JSON.parse(stored) as User);
+        const parsed = JSON.parse(stored) as User;
+        if (parsed.email?.toLowerCase() === "admin@gmail.com") {
+          parsed.plan = "Pro";
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        }
+        setUser(parsed);
       } catch {
         window.localStorage.removeItem(STORAGE_KEY);
       }
@@ -72,10 +84,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const loginWithEmail = useCallback(
     async (email: string, password: string) => {
       await sleep(700);
-      if (email === "admin@gmail.com" && password === "admin") {
+      const e = email.trim().toLowerCase();
+      const p = password.trim();
+      if (e === "admin@gmail.com" && p === "sametcanteke") {
         const adminUser: User = {
           name: "Admin",
-          email,
+          email: e,
           role: "Workspace Admin",
           plan: "Pro",
         };
@@ -84,7 +98,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return;
       }
       if (email.includes("error") || password.length < 6) {
-        throw new Error("Invalid credentials. Please try again.");
+        throw new Error(AUTH_ERROR_CODES.INVALID_CREDENTIALS);
       }
       const nextUser: User = {
         name: email.split("@")[0]?.replace(".", " ") || mockUser.name,
@@ -102,10 +116,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     async (name: string, email: string, password: string) => {
       await sleep(900);
       if (email.includes("taken")) {
-        throw new Error("This email is already in use.");
+        throw new Error(AUTH_ERROR_CODES.EMAIL_TAKEN);
       }
       if (password.length < 8) {
-        throw new Error("Password must be at least 8 characters.");
+        throw new Error(AUTH_ERROR_CODES.PASSWORD_TOO_SHORT);
       }
       const nextUser: User = {
         name,

@@ -8,7 +8,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
-import { useAuth } from "@/contexts/AuthContext";
+import { useAuth, AUTH_ERROR_CODES } from "@/contexts/AuthContext";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 
 type LoginFormValues = {
@@ -60,8 +60,12 @@ export default function LoginPage() {
       await loginWithEmail(values.email, values.password);
       router.replace(`/${locale}/overview`);
     } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "";
       setSubmitError(
-        error instanceof Error ? error.message : t("genericError")
+        message === AUTH_ERROR_CODES.INVALID_CREDENTIALS
+          ? t("errors.invalidCredentials")
+          : t("genericError")
       );
     }
   };
@@ -77,6 +81,9 @@ export default function LoginPage() {
         </div>
         <h1 className="text-2xl font-semibold text-white">{t("title")}</h1>
         <p className="text-sm text-slate-400">{t("subtitle")}</p>
+        <p className="mt-3 rounded-lg border border-slate-700 bg-slate-900/50 px-3 py-2 text-xs text-slate-400">
+          {t("proHint")}
+        </p>
       </div>
 
       <form
@@ -92,7 +99,7 @@ export default function LoginPage() {
             id="email"
             type="email"
             autoComplete="email"
-            placeholder="you@company.com"
+            placeholder={t("placeholderEmail")}
             className="w-full rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:border-indigo-500 focus:outline-none"
             {...register("email")}
           />

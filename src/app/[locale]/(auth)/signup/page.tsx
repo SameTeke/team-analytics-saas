@@ -8,7 +8,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
-import { useAuth } from "@/contexts/AuthContext";
+import { useAuth, AUTH_ERROR_CODES } from "@/contexts/AuthContext";
 
 type SignupFormValues = {
   name: string;
@@ -67,9 +67,15 @@ export default function SignupPage() {
       await signupWithEmail(values.name, values.email, values.password);
       router.replace(`/${locale}/onboarding`);
     } catch (error) {
-      setSubmitError(
-        error instanceof Error ? error.message : t("genericError")
-      );
+      const message =
+        error instanceof Error ? error.message : "";
+      const translated =
+        message === AUTH_ERROR_CODES.EMAIL_TAKEN
+          ? t("errors.emailTaken")
+          : message === AUTH_ERROR_CODES.PASSWORD_TOO_SHORT
+            ? t("errors.passwordTooShort")
+            : t("genericError");
+      setSubmitError(translated);
     }
   };
 
@@ -100,7 +106,7 @@ export default function SignupPage() {
             id="name"
             type="text"
             autoComplete="name"
-            placeholder="Avery Jordan"
+            placeholder={t("placeholderName")}
             className="w-full rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:border-indigo-500 focus:outline-none"
             {...register("name")}
           />
@@ -117,7 +123,7 @@ export default function SignupPage() {
             id="email"
             type="email"
             autoComplete="email"
-            placeholder="you@company.com"
+            placeholder={t("placeholderEmail")}
             className="w-full rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:border-indigo-500 focus:outline-none"
             {...register("email")}
           />
