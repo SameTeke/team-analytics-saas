@@ -13,7 +13,8 @@
     "tr": "Turkish",
     "en": "English",
     "appTitle": "Acme Cloud Console",
-    "appDescription": "B2B SaaS dashboard starter layout."
+    "appDescription": "B2B SaaS dashboard starter layout.",
+    "dismiss": "Dismiss"
   },
   "home": {
     "title": "Welcome to Acme Cloud Console",
@@ -149,6 +150,31 @@
       "activity-4": "Today, 9:14 AM"
     }
   },
+  "reports": {
+    "eyebrow": "Reports",
+    "title": "Reports and cards",
+    "subtitle": "Create and update mock reports and cards.",
+    "newReport": "New Report",
+    "addCard": "Add Card",
+    "updateCard": "Update Card",
+    "reportsTitle": "Reports",
+    "cardsTitle": "Cards",
+    "emptyReports": "No reports yet. Add one with New Report.",
+    "emptyCards": "No cards yet. Add one with Add Card.",
+    "status": "Status",
+    "createdAt": "Created",
+    "updatedAt": "Updated",
+    "description": "Description",
+    "selectCard": "Select a card to update",
+    "statusDraft": "Draft",
+    "statusPublished": "Published",
+    "statusArchived": "Archived",
+    "toastReportCreated": "Report created",
+    "toastCardAdded": "Card added",
+    "toastCardUpdated": "Card updated",
+    "error": "An error occurred",
+    "updatedSuffix": "(updated)"
+  },
   "onboarding": {
     "eyebrow": "Onboarding",
     "title": "Let’s set up your workspace",
@@ -230,7 +256,9 @@
       "weekly": "Weekly performance summaries",
       "critical": "Critical workflow alerts",
       "invites": "New team member invites"
-    }
+    },
+    "saveSuccess": "Profile saved",
+    "resetSuccess": "Profile reset"
   },
   "settingsWorkspace": {
     "title": "Workspace settings",
@@ -240,6 +268,7 @@
     "defaultRoleLabel": "Default role for new members",
     "regionLabel": "Data region",
     "regions": {
+      "trTurkey": "Turkey",
       "usWest": "US West",
       "usEast": "US East",
       "euCentral": "EU Central",
@@ -256,7 +285,14 @@
     "reset": "Reset",
     "deleteTitle": "Delete workspace",
     "deleteSubtitle": "Permanently delete the workspace and all associated data. This is a mock action and cannot be undone.",
-    "deleteAction": "Delete workspace"
+    "deleteAction": "Delete workspace",
+    "saveSuccess": "Workspace saved",
+    "resetSuccess": "Workspace reset",
+    "deleteConfirmTitle": "Delete workspace",
+    "deleteConfirmMessage": "This action cannot be undone. Are you sure?",
+    "deleteConfirmButton": "Delete",
+    "cancel": "Cancel",
+    "deletedRedirect": "Workspace deleted, redirecting..."
   },
   "billing": {
     "title": "Billing",
@@ -289,8 +325,16 @@
     },
     "invoices": {
       "title": "Invoices",
-      "subtitle": "No invoices yet. Future invoices will appear here.",
-      "empty": "Invoices will be available after your first billing cycle."
+      "subtitle": "Invoice history. UI only.",
+      "empty": "No invoices yet.",
+      "invoiceNo": "Invoice No",
+      "amount": "Amount",
+      "status": "Status",
+      "date": "Date",
+      "statusPaid": "Paid",
+      "statusPending": "Pending",
+      "statusOverdue": "Overdue",
+      "filterAll": "All"
     }
   },
   "team": {

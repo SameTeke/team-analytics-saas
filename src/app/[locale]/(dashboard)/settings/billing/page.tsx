@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import InvoicesList from "@/components/billing/InvoicesList";
 
 export default async function BillingSettingsPage() {
   const t = await getTranslations("billing");
@@ -97,17 +98,7 @@ export default async function BillingSettingsPage() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
-        <h3 className="text-lg font-semibold text-white">
-          {t("invoices.title")}
-        </h3>
-        <p className="mt-1 text-sm text-slate-300">
-          {t("invoices.subtitle")}
-        </p>
-        <div className="mt-6 rounded-xl border border-dashed border-slate-700 bg-slate-950/40 p-6 text-sm text-slate-300">
-          {t("invoices.empty")}
-        </div>
-      </section>
+      <InvoicesList />
     </div>
   );
 }

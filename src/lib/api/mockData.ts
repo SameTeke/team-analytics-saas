@@ -1,4 +1,10 @@
-import type { OverviewResponse, TeamResponse } from "@/types/api";
+import type {
+  OverviewResponse,
+  TeamResponse,
+  ReportsResponse,
+  CardsResponse,
+  InvoicesResponse,
+} from "@/types/api";
 
 // Mock payloads live here so API routes and UI fixtures stay in sync.
 export const mockOverviewResponse: OverviewResponse = {
@@ -130,4 +136,36 @@ export const mockTeamResponse: TeamResponse = {
     requestId: "req_team_9f238c",
     generatedAt: "2026-01-22T10:15:00Z",
   },
+};
+
+export const mockReportsResponse: ReportsResponse = {
+  data: { reports: [] },
+  meta: { requestId: "req_reports", generatedAt: new Date().toISOString() },
+};
+
+export const mockCardsResponse: CardsResponse = {
+  data: { cards: [] },
+  meta: { requestId: "req_cards", generatedAt: new Date().toISOString() },
+};
+
+export const mockInvoicesResponse: InvoicesResponse = {
+  data: {
+    invoices: [
+      {
+        id: "inv-1",
+        invoiceNo: "INV-2026-001",
+        amount: "₺2.490",
+        status: "paid",
+        date: "2026-01-15",
+      },
+      {
+        id: "inv-2",
+        invoiceNo: "INV-2026-002",
+        amount: "₺2.490",
+        status: "pending",
+        date: "2026-02-01",
+      },
+    ],
+  },
+  meta: { requestId: "req_invoices", generatedAt: new Date().toISOString() },
 };

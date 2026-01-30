@@ -52,3 +52,56 @@ export type TeamResponse = {
     generatedAt: string;
   };
 };
+
+export type ReportStatus = "draft" | "published" | "archived";
+
+export type Report = {
+  id: string;
+  title: string;
+  createdAt: string;
+  status: ReportStatus;
+};
+
+export type ReportsResponse = {
+  data: { reports: Report[] };
+  meta: { requestId: string; generatedAt: string };
+};
+
+export type Card = {
+  id: string;
+  title: string;
+  description: string;
+  updatedAt: string;
+};
+
+export type CardsResponse = {
+  data: { cards: Card[] };
+  meta: { requestId: string; generatedAt: string };
+};
+
+export type InvoiceStatus = "paid" | "pending" | "overdue";
+
+export type Invoice = {
+  id: string;
+  invoiceNo: string;
+  amount: string;
+  status: InvoiceStatus;
+  date: string;
+};
+
+export type InvoicesResponse = {
+  data: { invoices: Invoice[] };
+  meta: { requestId: string; generatedAt: string };
+};
+
+export type ProfilePayload = {
+  fullName: string;
+  title: string;
+  timezone: string;
+  photoDataUrl?: string;
+};
+
+export type WorkspacePayload = {
+  name: string;
+  region: string;
+};

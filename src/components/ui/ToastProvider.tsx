@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useTranslations } from "next-intl";
 
 type ToastVariant = "success" | "error" | "info";
 
@@ -33,6 +34,7 @@ const variantStyles: Record<ToastVariant, string> = {
 };
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("common");
   const [toasts, setToasts] = useState<Toast[]>([]);
   const timeoutRef = useRef<Record<string, number>>({});
 
@@ -80,7 +82,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 onClick={() => removeToast(toast.id)}
                 className="text-xs text-slate-300 transition hover:text-slate-200"
               >
-                Dismiss
+                {t("dismiss")}
               </button>
             </div>
           </div>

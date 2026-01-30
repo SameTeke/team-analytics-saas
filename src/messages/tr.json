@@ -13,7 +13,8 @@
     "tr": "Türkçe",
     "en": "İngilizce",
     "appTitle": "Acme Cloud Console",
-    "appDescription": "B2B SaaS gösterge paneli başlangıç düzeni."
+    "appDescription": "B2B SaaS gösterge paneli başlangıç düzeni.",
+    "dismiss": "Kapat"
   },
   "home": {
     "title": "Acme Cloud Console'a hoş geldin",
@@ -149,6 +150,31 @@
       "activity-4": "Bugün, 09:14"
     }
   },
+  "reports": {
+    "eyebrow": "Raporlar",
+    "title": "Raporlar ve kartlar",
+    "subtitle": "Mock rapor ve kart oluşturup güncelleyebilirsin.",
+    "newReport": "Yeni Rapor",
+    "addCard": "Kart Ekle",
+    "updateCard": "Kartı Güncelle",
+    "reportsTitle": "Raporlar",
+    "cardsTitle": "Kartlar",
+    "emptyReports": "Henüz rapor yok. Yeni Rapor ile ekle.",
+    "emptyCards": "Henüz kart yok. Kart Ekle ile ekle.",
+    "status": "Durum",
+    "createdAt": "Oluşturulma",
+    "updatedAt": "Güncellenme",
+    "description": "Açıklama",
+    "selectCard": "Güncellemek için bir kart seç",
+    "statusDraft": "Taslak",
+    "statusPublished": "Yayında",
+    "statusArchived": "Arşiv",
+    "toastReportCreated": "Rapor oluşturuldu",
+    "toastCardAdded": "Kart eklendi",
+    "toastCardUpdated": "Kart güncellendi",
+    "error": "Bir hata oluştu",
+    "updatedSuffix": "(güncellendi)"
+  },
   "onboarding": {
     "eyebrow": "Kurulum",
     "title": "Çalışma alanını kuralım",
@@ -230,7 +256,9 @@
       "weekly": "Haftalık performans özetleri",
       "critical": "Kritik iş akışı uyarıları",
       "invites": "Yeni ekip üyesi davetleri"
-    }
+    },
+    "saveSuccess": "Profil kaydedildi",
+    "resetSuccess": "Profil sıfırlandı"
   },
   "settingsWorkspace": {
     "title": "Çalışma alanı ayarları",
@@ -240,6 +268,7 @@
     "defaultRoleLabel": "Yeni üyeler için varsayılan rol",
     "regionLabel": "Veri bölgesi",
     "regions": {
+      "trTurkey": "Türkiye",
       "usWest": "ABD Batı",
       "usEast": "ABD Doğu",
       "euCentral": "AB Orta",
@@ -256,7 +285,14 @@
     "reset": "Sıfırla",
     "deleteTitle": "Çalışma alanını sil",
     "deleteSubtitle": "Çalışma alanını ve tüm ilişkili verileri kalıcı olarak sil. Bu işlem örnektir ve geri alınamaz.",
-    "deleteAction": "Çalışma alanını sil"
+    "deleteAction": "Çalışma alanını sil",
+    "saveSuccess": "Çalışma alanı kaydedildi",
+    "resetSuccess": "Çalışma alanı sıfırlandı",
+    "deleteConfirmTitle": "Çalışma alanını sil",
+    "deleteConfirmMessage": "Bu işlem geri alınamaz. Onaylıyor musunuz?",
+    "deleteConfirmButton": "Sil",
+    "cancel": "Vazgeç",
+    "deletedRedirect": "Çalışma alanı silindi, yönlendiriliyorsunuz..."
   },
   "billing": {
     "title": "Faturalandırma",
@@ -289,8 +325,16 @@
     },
     "invoices": {
       "title": "Faturalar",
-      "subtitle": "Henüz fatura yok. Gelecek faturalar burada görünecek.",
-      "empty": "İlk fatura döngüsünden sonra faturalar burada görünecek."
+      "subtitle": "Fatura geçmişi. Sadece arayüz.",
+      "empty": "Henüz fatura yok.",
+      "invoiceNo": "Fatura No",
+      "amount": "Tutar",
+      "status": "Durum",
+      "date": "Tarih",
+      "statusPaid": "Ödendi",
+      "statusPending": "Beklemede",
+      "statusOverdue": "Gecikmiş",
+      "filterAll": "Tümü"
     }
   },
   "team": {
