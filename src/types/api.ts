@@ -53,6 +53,21 @@ export type TeamResponse = {
   };
 };
 
+export type AccountStatus = "connected" | "pending" | "disconnected";
+
+export type ConnectedAccount = {
+  id: string;
+  provider: string;
+  type: string;
+  status: AccountStatus;
+  lastSyncAt: string;
+};
+
+export type AccountsResponse = {
+  data: { accounts: ConnectedAccount[] };
+  meta: { requestId: string; generatedAt: string };
+};
+
 export type ReportStatus = "draft" | "published" | "archived";
 
 export type Report = {

@@ -4,6 +4,7 @@ import type {
   ReportsResponse,
   CardsResponse,
   InvoicesResponse,
+  AccountsResponse,
 } from "@/types/api";
 
 // Mock payloads live here so API routes and UI fixtures stay in sync.
@@ -135,6 +136,45 @@ export const mockTeamResponse: TeamResponse = {
   meta: {
     requestId: "req_team_9f238c",
     generatedAt: "2026-01-22T10:15:00Z",
+  },
+};
+
+export const mockAccountsResponse: AccountsResponse = {
+  data: {
+    accounts: [
+      {
+        id: "acc-1",
+        provider: "Google Workspace",
+        type: "calendar",
+        status: "connected",
+        lastSyncAt: "2026-01-29T10:00:00Z",
+      },
+      {
+        id: "acc-2",
+        provider: "GitHub",
+        type: "repos",
+        status: "connected",
+        lastSyncAt: "2026-01-29T09:30:00Z",
+      },
+      {
+        id: "acc-3",
+        provider: "Slack",
+        type: "workspace",
+        status: "pending",
+        lastSyncAt: "2026-01-28T14:00:00Z",
+      },
+      {
+        id: "acc-4",
+        provider: "Notion",
+        type: "workspace",
+        status: "disconnected",
+        lastSyncAt: "2026-01-20T08:00:00Z",
+      },
+    ],
+  },
+  meta: {
+    requestId: "req_accounts",
+    generatedAt: new Date().toISOString(),
   },
 };
 

@@ -337,6 +337,26 @@
       "filterAll": "All"
     }
   },
+  "accounts": {
+    "title": "Connected accounts",
+    "subtitle": "Manage integrations and connected services. Calendars, repos, and communication tools in one place.",
+    "provider": "Provider",
+    "type": "Type",
+    "status": "Status",
+    "lastSync": "Last sync",
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "empty": "No connected accounts yet. Add an integration to get started.",
+    "error": "Failed to load accounts.",
+    "statusConnected": "Connected",
+    "statusPending": "Pending",
+    "statusDisconnected": "Disconnected",
+    "types": {
+      "calendar": "Calendar",
+      "repos": "Repos",
+      "workspace": "Workspace"
+    }
+  },
   "team": {
     "eyebrow": "Team management",
     "title": "Manage your team",

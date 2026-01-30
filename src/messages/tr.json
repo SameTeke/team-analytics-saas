@@ -337,6 +337,26 @@
       "filterAll": "Tümü"
     }
   },
+  "accounts": {
+    "title": "Bağlı hesaplar",
+    "subtitle": "Entegrasyonlarını ve bağlı servisleri yönet. Takvim, depo ve iletişim araçları tek yerden.",
+    "provider": "Sağlayıcı",
+    "type": "Tür",
+    "status": "Durum",
+    "lastSync": "Son senkron",
+    "connect": "Bağla",
+    "disconnect": "Bağlantıyı kes",
+    "empty": "Henüz bağlı hesap yok. Bir entegrasyon ekleyerek başla.",
+    "error": "Hesaplar yüklenemedi.",
+    "statusConnected": "Bağlı",
+    "statusPending": "Beklemede",
+    "statusDisconnected": "Bağlı değil",
+    "types": {
+      "calendar": "Takvim",
+      "repos": "Depolar",
+      "workspace": "Çalışma alanı"
+    }
+  },
   "team": {
     "eyebrow": "Takım yönetimi",
     "title": "Ekibini yönet",
