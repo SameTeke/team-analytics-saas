@@ -17,10 +17,11 @@
     "dismiss": "Dismiss"
   },
   "home": {
-    "title": "Welcome to Acme Cloud Console",
-    "subtitle": "Choose a workspace view or continue to your dashboard.",
+    "title": "Team Analytics",
+    "subtitle": "Explore a fictional team's activity, members and reports.",
     "signIn": "Sign in",
-    "goToOverview": "Go to dashboard"
+    "goToOverview": "Go to dashboard",
+    "openDemo": "Explore the Pro demo"
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -33,7 +34,8 @@
     "menu": "Menu",
     "newReport": "New report",
     "signOut": "Sign out",
-    "plan": "{plan} plan"
+    "plan": "{plan} plan",
+    "reports": "Reports"
   },
   "Login": {
     "welcomeBack": "Welcome back",
@@ -47,13 +49,13 @@
     "createOne": "Create one",
     "validation": {
       "email": "Enter a valid email.",
-      "password": "Password must be at least 5 characters."
+      "password": "Enter at least 6 characters."
     },
     "placeholderEmail": "you@company.com",
     "errors": {
       "invalidCredentials": "Invalid credentials. Please try again."
     },
-    "proHint": "To see the Pro version, use this username and password: Username admin@gmail.com, password sametcanteke.",
+    "proHint": "Explore the Pro demo",
     "genericError": "Something went wrong."
   },
   "Signup": {
@@ -226,7 +228,8 @@
       "skip": "Skip for now",
       "continue": "Continue",
       "goToDashboard": "Go to dashboard"
-    }
+    },
+    "saveError": "Could not save on this browser. Enable local storage and try again."
   },
   "settings": {
     "eyebrow": "Settings",
@@ -297,7 +300,7 @@
   "billing": {
     "title": "Billing",
     "subtitle": "Review your plan, payment method, and invoice history. UI only.",
-    "proHint": "Use <email>admin@gmail.com</email> / <password>sametcanteke</password> to access the top plan.",
+    "proHint": "This sample workspace uses simulated billing.",
     "plans": {
       "free": {
         "name": "Free",
@@ -406,7 +409,8 @@
         "title": "Member removed",
         "description": "{memberName} no longer has access."
       }
-    }
+    },
+    "loadError": "Could not load team members."
   },
   "roles": {
     "owner": "Owner",

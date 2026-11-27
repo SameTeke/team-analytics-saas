@@ -1,6 +1,7 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { useAuth } from "@/contexts/AuthContext";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 
@@ -10,6 +11,7 @@ type TopbarProps = {
 
 export default function Topbar({ onMenuClick }: TopbarProps) {
   const { user, logout, plan } = useAuth();
+  const locale = useLocale();
   const t = useTranslations("Topbar");
 
   return (
@@ -32,12 +34,12 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
           >
             {t("menu")}
           </button>
-          <button
-            type="button"
+          <Link
+            href={`/${locale}/reports`}
             className="rounded-lg border border-slate-800 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-100 transition hover:bg-slate-800"
           >
-            {t("newReport")}
-          </button>
+            {t("reports")}
+          </Link>
           <button
             type="button"
             onClick={logout}

@@ -1,11 +1,15 @@
 "use client";
 
+import { useAuth } from "@/contexts/AuthContext";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 
 export default function HomePage() {
   const t = useTranslations("home");
   const locale = useLocale();
+  const { login, isAuthenticated, isInitializing } = useAuth();
+  const router = useRouter();
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-6 py-16">
@@ -18,12 +22,17 @@ export default function HomePage() {
         >
           {t("signIn")}
         </Link>
-        <Link
-          href={`/${locale}/overview`}
+        <button
+          type="button"
+          disabled={isInitializing}
+          onClick={() => {
+            if (!isAuthenticated) login();
+            router.push(`/${locale}/overview`);
+          }}
           className="rounded-lg border border-slate-600 px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-800"
         >
-          {t("goToOverview")}
-        </Link>
+          {isAuthenticated ? t("goToOverview") : t("openDemo")}
+        </button>
       </div>
     </main>
   );

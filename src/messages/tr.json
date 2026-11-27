@@ -17,10 +17,11 @@
     "dismiss": "Kapat"
   },
   "home": {
-    "title": "Acme Cloud Console'a hoş geldin",
-    "subtitle": "Bir çalışma alanı görünümü seç veya kontrol paneline devam et.",
+    "title": "Ekip Analitiği",
+    "subtitle": "Örnek bir ekibin etkinliklerini, üyelerini ve raporlarını incele.",
     "signIn": "Giriş yap",
-    "goToOverview": "Gösterge paneline git"
+    "goToOverview": "Gösterge paneline git",
+    "openDemo": "Pro demoyu aç"
   },
   "LanguageSwitcher": {
     "label": "Dil",
@@ -33,7 +34,8 @@
     "menu": "Menü",
     "newReport": "Yeni rapor",
     "signOut": "Çıkış yap",
-    "plan": "{plan} plan"
+    "plan": "{plan} plan",
+    "reports": "Raporlar"
   },
   "Login": {
     "welcomeBack": "Tekrar hoş geldin",
@@ -47,13 +49,13 @@
     "createOne": "Hesap oluştur",
     "validation": {
       "email": "Geçerli bir e-posta gir.",
-      "password": "Şifre en az 5 karakter olmalı."
+      "password": "En az 6 karakter girin."
     },
     "placeholderEmail": "siz@sirket.com",
     "errors": {
       "invalidCredentials": "Geçersiz giriş bilgileri. Lütfen tekrar dene."
     },
-    "proHint": "Pro sürümünü görmek için bu kullanıcı adı ve şifreyi girin: Kullanıcı adı admin@gmail.com, şifre sametcanteke.",
+    "proHint": "Pro demoyu aç",
     "genericError": "Bir şeyler ters gitti."
   },
   "Signup": {
@@ -226,7 +228,8 @@
       "skip": "Şimdilik geç",
       "continue": "Devam et",
       "goToDashboard": "Gösterge paneline git"
-    }
+    },
+    "saveError": "Bu tarayıcıda kaydedilemedi. Yerel depolamayı etkinleştirip yeniden deneyin."
   },
   "settings": {
     "eyebrow": "Ayarlar",
@@ -297,7 +300,7 @@
   "billing": {
     "title": "Faturalandırma",
     "subtitle": "Planını, ödeme yöntemini ve fatura geçmişini gözden geçir. Sadece arayüz.",
-    "proHint": "En üst paketi kullanmak için <email>admin@gmail.com</email> / <password>sametcanteke</password> ile giriş yapabilirsiniz.",
+    "proHint": "Bu örnek çalışma alanında faturalandırma temsilidir.",
     "plans": {
       "free": {
         "name": "Ücretsiz",
@@ -406,7 +409,8 @@
         "title": "Üye kaldırıldı",
         "description": "{memberName} artık erişime sahip değil."
       }
-    }
+    },
+    "loadError": "Ekip üyeleri yüklenemedi."
   },
   "roles": {
     "owner": "Sahip",

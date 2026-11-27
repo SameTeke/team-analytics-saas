@@ -4,9 +4,8 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
+  useSyncExternalStore,
   useMemo,
-  useState,
 } from "react";
 
 type User = {
@@ -55,49 +54,42 @@ const sleep = (ms: number) =>
     setTimeout(resolve, ms);
   });
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [isInitializing, setIsInitializing] = useState(true);
+function subscribe(listener: () => void) {
+  window.addEventListener("storage", listener);
+  window.addEventListener("demo-session", listener);
+  return () => {
+    window.removeEventListener("storage", listener);
+    window.removeEventListener("demo-session", listener);
+  };
+}
 
-  useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored) as User;
-        if (parsed.email?.toLowerCase() === "admin@gmail.com") {
-          parsed.plan = "Pro";
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-        }
-        setUser(parsed);
-      } catch {
-        window.localStorage.removeItem(STORAGE_KEY);
-      }
+function saveSession(user: User | null) {
+  if (user) localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
+  else localStorage.removeItem(STORAGE_KEY);
+  window.dispatchEvent(new Event("demo-session"));
+}
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const raw = useSyncExternalStore(subscribe, () => localStorage.getItem(STORAGE_KEY), () => undefined);
+  const isInitializing = raw === undefined;
+  const user = useMemo<User | null>(() => {
+    if (!raw) return null;
+    try {
+      const value = JSON.parse(raw);
+      return typeof value?.email === "string" && typeof value.name === "string" &&
+        (value.plan === "Free" || value.plan === "Pro") ? value : null;
+    } catch {
+      return null;
     }
-    setIsInitializing(false);
-  }, []);
+  }, [raw]);
 
   const login = useCallback(() => {
-    setUser(mockUser);
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(mockUser));
+    saveSession(mockUser);
   }, []);
 
   const loginWithEmail = useCallback(
     async (email: string, password: string) => {
       await sleep(700);
-      const e = email.trim().toLowerCase();
-      const p = password.trim().replace(/\.+$/, "");
-      const isProAccount = e === "admin@gmail.com" && p === "sametcanteke";
-      if (isProAccount) {
-        const adminUser: User = {
-          name: "Admin",
-          email: e,
-          role: "Workspace Admin",
-          plan: "Pro",
-        };
-        setUser(adminUser);
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(adminUser));
-        return;
-      }
       if (email.includes("error") || password.length < 6) {
         throw new Error(AUTH_ERROR_CODES.INVALID_CREDENTIALS);
       }
@@ -107,8 +99,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         role: "Workspace Member",
         plan: "Free",
       };
-      setUser(nextUser);
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextUser));
+      saveSession(nextUser);
     },
     []
   );
@@ -128,15 +119,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         role: "Workspace Admin",
         plan: "Free",
       };
-      setUser(nextUser);
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextUser));
+      saveSession(nextUser);
     },
     []
   );
 
   const logout = useCallback(() => {
-    setUser(null);
-    window.localStorage.removeItem(STORAGE_KEY);
+    saveSession(null);
   }, []);
 
   const value = useMemo<AuthContextValue>(

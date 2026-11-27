@@ -8,6 +8,7 @@ import FeatureGate from "@/components/ui/FeatureGate";
 import Skeleton from "@/components/ui/Skeleton";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/components/ui/ToastProvider";
+import { readWorkspace, saveWorkspace } from "@/lib/demoWorkspace";
 import { fetchJson } from "@/lib/api/fetchJson";
 import type { TeamMember, TeamMemberRole, TeamResponse } from "@/types/api";
 
@@ -17,7 +18,7 @@ export default function TeamPage() {
   const locale = useLocale();
   const t = useTranslations("team");
   const tRoles = useTranslations("roles");
-  const { isPro } = useAuth();
+  const { isPro, user } = useAuth();
   const { addToast } = useToast();
   const [members, setMembers] = useState<TeamMember[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -30,6 +31,9 @@ export default function TeamPage() {
   const [editingMemberId, setEditingMemberId] = useState<string | null>(null);
   const [editingName, setEditingName] = useState("");
 
+  const email = user?.email ?? "";
+  const [workspaceName, setWorkspaceName] = useState("Acme Enterprise");
+  const [loadedEmail, setLoadedEmail] = useState<string | null>(null);
   const billingHref = `/${locale}/billing`;
 
   useEffect(() => {
@@ -37,24 +41,38 @@ export default function TeamPage() {
 
     const loadTeam = async () => {
       try {
+        const saved = readWorkspace(email);
+        setWorkspaceName(saved.name ?? "Acme Enterprise");
+        if (saved.members) {
+          setMembers(saved.members);
+          setLoadedEmail(email);
+          return;
+        }
         const payload = await fetchJson<TeamResponse>("/api/team", {
           signal: controller.signal,
           cache: "no-store",
         });
-        setMembers(payload.data.members);
+        if (!controller.signal.aborted) {
+          setMembers(payload.data.members);
+          setLoadedEmail(email);
+        }
       } catch (error) {
         if ((error as Error).name !== "AbortError") {
-          setMembers([]);
+          addToast({ title: t("loadError"), variant: "error" });
         }
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) setIsLoading(false);
       }
     };
 
     loadTeam();
 
     return () => controller.abort();
-  }, []);
+  }, [email, addToast, t]);
+
+  useEffect(() => {
+    if (loadedEmail === email) saveWorkspace(email, { members });
+  }, [loadedEmail, email, members]);
 
   const hasMembers = members.length > 0;
   const memberCountLabel = useMemo(
@@ -173,7 +191,7 @@ export default function TeamPage() {
         <div className="mt-4 flex items-center gap-3 text-xs text-slate-400">
           <span>{memberCountLabel}</span>
           <span className="h-1 w-1 rounded-full bg-slate-600" />
-          <span>{t("workspaceLabel", { workspace: "Acme Enterprise" })}</span>
+          <span>{t("workspaceLabel", { workspace: workspaceName })}</span>
         </div>
       </header>
 
@@ -193,6 +211,7 @@ export default function TeamPage() {
             ) : null}
             <button
               type="button"
+              disabled={!isPro || loadedEmail !== email}
               onClick={() => setShowInviteForm((v) => !v)}
               className="rounded-lg border border-slate-800 px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-900"
             >

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { useToast } from "@/components/ui/ToastProvider";
 import { fetchJson } from "@/lib/api/fetchJson";
 import type { ProfilePayload } from "@/types/api";
@@ -154,7 +155,7 @@ export default function ProfileSettingsPage() {
             <div className="mt-4 flex items-center gap-4">
               <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-800 text-sm font-semibold text-slate-200">
                 {photoDataUrl ? (
-                  <img
+                  <Image unoptimized width={64} height={64}
                     src={photoDataUrl}
                     alt=""
                     className="h-full w-full object-cover"

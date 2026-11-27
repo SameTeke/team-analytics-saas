@@ -19,7 +19,7 @@ type LoginFormValues = {
 export default function LoginPage() {
   const router = useRouter();
   const locale = useLocale();
-  const { isAuthenticated, isInitializing, loginWithEmail } = useAuth();
+  const { isAuthenticated, isInitializing, login, loginWithEmail } = useAuth();
   const [submitError, setSubmitError] = useState<string | null>(null);
   const t = useTranslations("Login");
 
@@ -31,7 +31,7 @@ export default function LoginPage() {
     () =>
       z.object({
         email: z.string().email(t("validation.email")),
-        password: z.string().min(5, t("validation.password")),
+        password: z.string().min(6, t("validation.password")),
       }),
     [t]
   );
@@ -82,7 +82,7 @@ export default function LoginPage() {
         <h1 className="text-2xl font-semibold text-white">{t("title")}</h1>
         <p className="text-sm text-slate-300">{t("subtitle")}</p>
         <p className="mt-3 rounded-lg border border-slate-700 bg-slate-900/50 px-3 py-2 text-xs text-slate-300">
-          {t("proHint")}
+          <button type="button" onClick={login} className="font-semibold text-indigo-300 hover:underline">{t("proHint")}</button>
         </p>
       </div>
 

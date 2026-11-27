@@ -1,9 +1,13 @@
-import { getTranslations } from "next-intl/server";
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useAuth } from "@/contexts/AuthContext";
 import InvoicesList from "@/components/billing/InvoicesList";
 
-export default async function BillingSettingsPage() {
-  const t = await getTranslations("billing");
+export default function BillingSettingsPage() {
+  const t = useTranslations("billing");
 
+  const { isPro } = useAuth();
   return (
     <div className="space-y-6">
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
@@ -12,10 +16,7 @@ export default async function BillingSettingsPage() {
           {t("subtitle")}
         </p>
         <div className="mt-4 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-4 py-3 text-sm text-indigo-200">
-          {t.rich("proHint", {
-            email: (chunks) => <span className="font-semibold">{chunks}</span>,
-            password: (chunks) => <span className="font-semibold">{chunks}</span>,
-          })}
+          {t("proHint")}
         </div>
 
         <div className="mt-6 grid gap-4 lg:grid-cols-3">
@@ -24,13 +25,13 @@ export default async function BillingSettingsPage() {
               name: t("plans.free.name"),
               price: "$0",
               description: t("plans.free.description"),
-              isActive: true,
+              isActive: !isPro,
             },
             {
               name: t("plans.pro.name"),
               price: "$39",
               description: t("plans.pro.description"),
-              isActive: false,
+              isActive: isPro,
             },
             {
               name: t("plans.enterprise.name"),
@@ -57,16 +58,7 @@ export default async function BillingSettingsPage() {
                 </span>
               </p>
               <p className="mt-2 text-sm text-slate-300">{plan.description}</p>
-              <button
-                type="button"
-                className={`mt-4 w-full rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                  plan.isActive
-                    ? "bg-indigo-500 text-white"
-                    : "border border-slate-700 text-slate-200 hover:bg-slate-900"
-                }`}
-              >
-                {plan.isActive ? t("plans.current") : t("plans.select")}
-              </button>
+              {plan.isActive && <p className="mt-4 text-sm font-semibold text-indigo-300">{t("plans.current")}</p>}
             </div>
           ))}
         </div>
@@ -89,12 +81,6 @@ export default async function BillingSettingsPage() {
               {t("payment.details")}
             </p>
           </div>
-          <button
-            type="button"
-            className="rounded-lg border border-slate-800 px-4 py-2 text-sm text-slate-300 transition hover:bg-slate-900"
-          >
-            {t("payment.update")}
-          </button>
         </div>
       </section>
 

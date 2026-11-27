@@ -7,7 +7,8 @@ import { useToast } from "@/components/ui/ToastProvider";
 import { fetchJson } from "@/lib/api/fetchJson";
 import type { WorkspacePayload } from "@/types/api";
 
-const STORAGE_KEY = "workspace";
+import { readWorkspace, saveWorkspace, clearWorkspace } from "@/lib/demoWorkspace";
+import { useAuth } from "@/contexts/AuthContext";
 const REGION_KEYS: Record<string, string> = {
   "tr-turkey": "trTurkey",
   "us-west": "usWest",
@@ -21,26 +22,17 @@ const DEFAULT_WORKSPACE: WorkspacePayload = {
   region: "tr-turkey",
 };
 
-function loadStored(): WorkspacePayload | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw) as WorkspacePayload;
-  } catch {
-    return null;
-  }
-}
 
 export default function WorkspaceSettingsPage() {
   const t = useTranslations("settingsWorkspace");
   const locale = useLocale();
+  const { user } = useAuth();
+  const email = user?.email ?? "";
   const router = useRouter();
   const { addToast } = useToast();
 
   const [name, setName] = useState(DEFAULT_WORKSPACE.name);
   const [region, setRegion] = useState(DEFAULT_WORKSPACE.region);
-  const [saved, setSaved] = useState<WorkspacePayload | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
@@ -49,29 +41,26 @@ export default function WorkspaceSettingsPage() {
       const api = await fetchJson<WorkspacePayload>("/api/workspace", {
         cache: "no-store",
       });
-      const stored = loadStored();
+      const stored = readWorkspace(email);
       const merged: WorkspacePayload = {
         name: stored?.name ?? api.name,
         region: stored?.region ?? api.region,
       };
       setName(merged.name);
       setRegion(merged.region);
-      setSaved(merged);
     } catch {
-      const stored = loadStored();
-      if (stored) {
+      const stored = readWorkspace(email);
+      if (stored.name) {
         setName(stored.name);
-        setRegion(stored.region);
-        setSaved(stored);
+        setRegion(stored.region ?? DEFAULT_WORKSPACE.region);
       } else {
         setName(DEFAULT_WORKSPACE.name);
         setRegion(DEFAULT_WORKSPACE.region);
-        setSaved(DEFAULT_WORKSPACE);
       }
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [email]);
 
   useEffect(() => {
     loadWorkspace();
@@ -83,8 +72,7 @@ export default function WorkspaceSettingsPage() {
       region,
     };
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      setSaved(payload);
+      saveWorkspace(email, payload);
       addToast({ title: t("saveSuccess"), variant: "success" });
     } catch {
       addToast({
@@ -98,13 +86,12 @@ export default function WorkspaceSettingsPage() {
   const handleReset = () => {
     setName(DEFAULT_WORKSPACE.name);
     setRegion(DEFAULT_WORKSPACE.region);
-    setSaved(DEFAULT_WORKSPACE);
     addToast({ title: t("resetSuccess"), variant: "info" });
   };
 
   const handleDeleteConfirm = () => {
     try {
-      localStorage.removeItem(STORAGE_KEY);
+      clearWorkspace(email);
       addToast({
         title: t("deletedRedirect"),
         variant: "info",

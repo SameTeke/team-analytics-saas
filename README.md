@@ -1,86 +1,26 @@
-# Team Analytics SaaS (Portfolio Demo)
+# Team Analytics
 
-🔗 **Live Demo:** https://team-analytics-saas.vercel.app/tr
+A bilingual portfolio demo for managing a fictional team's workspace. Open the dashboard to review weekly activity, manage team members and create a sample report. [Try the English demo](https://team-analytics-saas.vercel.app/en) · [Türkçe demo](https://team-analytics-saas.vercel.app/tr)
 
+## Explore the demo
 
-A fictional B2B SaaS application that helps teams track productivity and activity metrics.
-This project is built as a **portfolio demo**, focusing on realistic user flows, dashboards,
-and scalable frontend architecture rather than backend persistence.
+1. Choose **Explore the Pro demo** on the welcome screen. It opens the dashboard with a sample session and requires no credentials.
+2. Open **Team** to invite a fictional teammate or change a role. Invitations are simulated. Use **Reports** to create a draft report and try the dashboard cards.
+3. To try onboarding, sign out and use the simulated signup with an example address and a made-up password. Give the workspace a name and add an optional teammate. Open workspace settings and the team list to see those choices.
 
----
+The app uses sample data. The browser remembers the session, workspace settings and team membership. Reports, cards and account connections are temporary demo interactions. Billing shows example plans and invoices. Authentication, email delivery and payment processing are simulated.
 
-## 🎯 Project Purpose
+## Implementation
 
-The goal of this project is to demonstrate:
-- Product-oriented frontend thinking
-- Realistic SaaS user flows (auth, onboarding, dashboard, settings)
-- Clean and scalable frontend architecture
-- Consistent data handling without a real backend
+Next.js App Router, React and TypeScript serve the interface and typed sample API routes. Forms use React Hook Form and Zod. Recharts renders the activity chart, and next-intl provides the English and Turkish interface.
 
-This project intentionally uses **mock data** to keep the focus on frontend architecture and UX.
+## Run locally
 
----
+Use Node.js 22 or newer.
 
-## 🚀 Features
-
-- Mock authentication (login / signup)
-- Multi-step onboarding flow (workspace creation & team invites)
-- Team analytics dashboard with KPI cards and charts
-- Team management with role handling (mock)
-- Plan-based feature access (Free / Pro)
-- Settings pages (profile, workspace, billing - UI only)
-- Responsive dashboard layout
-- Loading, empty and error states
-
----
-
-## 🧠 Architecture Highlights
-
-- **Centralized API types**  
-  Shared API contracts are defined in `src/types/api.ts` to avoid duplication.
-
-- **Single source of mock data**  
-  All mock payloads live in `src/lib/api/mockData.ts` and are reused by API routes.
-
-- **Consistent fetch layer**  
-  `src/lib/api/fetchJson.ts` provides unified response and error handling across the app.
-
-- **Thin API routes**  
-  API routes such as:
-  - `src/app/api/overview/route.ts`
-  - `src/app/api/team/route.ts`  
-  simply return mock payloads and contain no business logic.
-
-- **Shared contracts across pages**  
-  Dashboard and team pages consume the same API contracts and fetch utilities for consistency.
-
-> Note: Since this is a portfolio demo, backend persistence is intentionally omitted.
-The mock API layer is structured like a real backend to keep the frontend architecture realistic.
-
----
-
-## 🛠️ Tech Stack
-
-- **Next.js (App Router)**
-- **TypeScript**
-- **React Query**
-- **Tailwind CSS**
-- **React Hook Form + Zod**
-- **Recharts**
-- **Mock API (Next.js API routes)**
-
----
-
-## 🧪 Demo Mode
-
-- This application runs entirely in **demo mode**
-- All data is mocked and resets on refresh or redeploy
-- No real authentication or database is used
-
----
-
-## 🏗️ Local Development
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
+```
+
+Open `http://localhost:3000/tr` or `http://localhost:3000/en`. Run `npm run lint` and `npm run build` to check the application. Use `npm start` to serve the production build.

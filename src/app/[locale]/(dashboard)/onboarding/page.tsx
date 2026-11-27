@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { useAuth } from "@/contexts/AuthContext";
+import { saveWorkspace } from "@/lib/demoWorkspace";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -14,22 +16,21 @@ export default function OnboardingPage() {
   const [inviteEmail, setInviteEmail] = useState("");
   const [invites, setInvites] = useState<string[]>([]);
 
+  const { user } = useAuth();
+  const [saveError, setSaveError] = useState(false);
   const steps = [
     { id: "workspace", title: t("steps.workspace") },
     { id: "invite", title: t("steps.invite") },
     { id: "finish", title: t("steps.finish") },
   ];
   const step = steps[currentStep];
-  const progress = useMemo(
-    () => ((currentStep + 1) / steps.length) * 100,
-    [currentStep]
-  );
+  const progress = ((currentStep + 1) / steps.length) * 100;
 
   const canContinueWorkspace = workspaceName.trim().length > 1;
 
   const addInvite = () => {
-    const nextEmail = inviteEmail.trim();
-    if (!nextEmail) {
+    const nextEmail = inviteEmail.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nextEmail)) {
       return;
     }
     if (!invites.includes(nextEmail)) {
@@ -45,8 +46,24 @@ export default function OnboardingPage() {
   const goNext = () => setCurrentStep((prev) => Math.min(prev + 1, 2));
   const goBack = () => setCurrentStep((prev) => Math.max(prev - 1, 0));
 
+  const finish = () => {
+    if (!user) return;
+    const members = invites.filter(email => email !== user.email.toLowerCase()).map(email => ({
+      id: crypto.randomUUID(), name: email.split("@")[0], email, role: "Member" as const, status: "invited" as const,
+    }));
+    try {
+      saveWorkspace(user.email, { name: workspaceName.trim(), teamSize: workspaceSize, members: [
+        { id: "workspace-owner", name: user.name, email: user.email, role: "Owner", status: "active" }, ...members,
+      ] });
+      router.replace(`/${locale}/overview`);
+    } catch {
+      setSaveError(true);
+    }
+  };
+
   return (
     <div className="space-y-8">
+      {saveError && <p role="alert">{t("saveError")}</p>}
       <header className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
         <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
           {t("eyebrow")}
@@ -162,6 +179,7 @@ export default function OnboardingPage() {
               />
               <button
                 type="button"
+                disabled={!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inviteEmail.trim())}
                 onClick={addInvite}
                 className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-400"
               >
@@ -271,7 +289,7 @@ export default function OnboardingPage() {
           ) : (
             <button
               type="button"
-              onClick={() => router.replace(`/${locale}/overview`)}
+              onClick={finish}
               className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-400"
             >
               {t("actions.goToDashboard")}
